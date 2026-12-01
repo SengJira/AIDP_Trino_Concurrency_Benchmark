@@ -1,0 +1,235 @@
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 09:24:33 INFO StarburstSparkSubmit: Starburst Data, Inc.
+Files local:///opt/spark/spark-job-manager-files/jars/image-additions.jar from /opt/spark/spark-job-manager-files/jars/image-additions.jar to /opt/spark/work-dir/image-additions.jar
+Files local:///opt/spark/iceberg-jars/iceberg-spark-runtime.jar from /opt/spark/iceberg-jars/iceberg-spark-runtime.jar to /opt/spark/work-dir/iceberg-spark-runtime.jar
+Files local:///opt/spark/iceberg-jars/iceberg-aws-bundle.jar from /opt/spark/iceberg-jars/iceberg-aws-bundle.jar to /opt/spark/work-dir/iceberg-aws-bundle.jar
+26/11/30 09:24:34 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/30 09:24:35 INFO SparkContext: Running Spark version 3.5.7
+26/11/30 09:24:35 INFO SparkContext: OS info Linux, 6.4.0-150600.23.87-default, amd64
+26/11/30 09:24:35 INFO SparkContext: Java version 17.0.18
+26/11/30 09:24:35 INFO ResourceUtils: ==============================================================
+26/11/30 09:24:35 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/30 09:24:35 INFO ResourceUtils: ==============================================================
+26/11/30 09:24:35 INFO SparkContext: Submitted application: perf-gen-sparkcal
+26/11/30 09:24:35 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memoryOverhead -> name: memoryOverhead, amount: 4096, script: , vendor: , cores -> name: cores, amount: 4, script: , vendor: , memory -> name: memory, amount: 16384, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/30 09:24:35 INFO ResourceProfile: Limiting resource is cpus at 4 tasks per executor
+26/11/30 09:24:35 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/30 09:24:35 INFO SecurityManager: Changing view acls to: spark
+26/11/30 09:24:35 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 09:24:35 INFO SecurityManager: Changing view acls groups to: 
+26/11/30 09:24:35 INFO SecurityManager: Changing modify acls groups to: 
+26/11/30 09:24:35 INFO SecurityManager: SecurityManager: authentication enabled; ui acls disabled; users with view permissions: spark; groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY
+26/11/30 09:24:35 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/30 09:24:35 INFO SparkEnv: Registering MapOutputTracker
+26/11/30 09:24:35 INFO SparkEnv: Registering BlockManagerMaster
+26/11/30 09:24:35 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/30 09:24:35 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/30 09:24:35 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/30 09:24:35 INFO DiskBlockManager: Created local directory at /tmp/scratch/blockmgr-81d40ddd-baf1-4ad5-8309-3ec97772577f
+26/11/30 09:24:35 INFO MemoryStore: MemoryStore started with capacity 2.2 GiB
+26/11/30 09:24:35 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/30 09:24:35 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/30 09:24:35 INFO Utils: Successfully started service 'SparkUI (HTTPS)' on port 4440.
+26/11/30 09:24:35 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/30 09:24:35 INFO ServerInfo: Adding filter to /: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:35 INFO SparkContext: Added JAR local:/opt/spark/spark-job-manager-files/jars/image-additions.jar at file:/opt/spark/spark-job-manager-files/jars/image-additions.jar with timestamp 1796030675055
+26/11/30 09:24:35 INFO SparkContext: Added JAR local:/opt/spark/iceberg-jars/iceberg-spark-runtime.jar at file:/opt/spark/iceberg-jars/iceberg-spark-runtime.jar with timestamp 1796030675055
+26/11/30 09:24:35 INFO SparkContext: Added JAR local:/opt/spark/iceberg-jars/iceberg-aws-bundle.jar at file:/opt/spark/iceberg-jars/iceberg-aws-bundle.jar with timestamp 1796030675055
+26/11/30 09:24:35 INFO ReservedConfigurationPlugin: Registering reserved keys with Spark
+26/11/30 09:24:35 INFO DriverPluginContainer: Initialized driver component for plugin io.starburst.spark.job.manager.configuration.ReservedConfigurationPlugin.
+26/11/30 09:24:35 INFO DriverPluginContainer: Initialized driver component for plugin io.starburst.spark.job.manager.events.EventsPlugin.
+26/11/30 09:24:35 INFO SparkKubernetesClientFactory: Auto-configuring K8S client using current context from users K8S config file
+26/11/30 09:24:36 INFO ExecutorPodsAllocator: Going to request 5 executors from Kubernetes for ResourceProfile Id: 0, target: 8, known: 0, sharedSlotFromPendingPods: 2147483647.
+26/11/30 09:24:36 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/30 09:24:36 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:36 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/30 09:24:36 INFO NettyBlockTransferService: Server created on b-eaaa57a3433e48489e0fbfa23b94a515-s 0.0.0.0:7079
+26/11/30 09:24:36 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/30 09:24:36 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, b-eaaa57a3433e48489e0fbfa23b94a515-s, 7079, None)
+26/11/30 09:24:36 INFO BlockManagerMasterEndpoint: Registering block manager b-eaaa57a3433e48489e0fbfa23b94a515-s:7079 with 2.2 GiB RAM, BlockManagerId(driver, b-eaaa57a3433e48489e0fbfa23b94a515-s, 7079, None)
+26/11/30 09:24:36 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, b-eaaa57a3433e48489e0fbfa23b94a515-s, 7079, None)
+26/11/30 09:24:36 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, b-eaaa57a3433e48489e0fbfa23b94a515-s, 7079, None)
+26/11/30 09:24:36 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:36 INFO RollingEventLogFilesWriter: Logging events to file:/opt/spark/spark-job-manager-files/events/eventlog_v2_b-eaaa57a3433e48489e0fbfa23b94a515/events_1_b-eaaa57a3433e48489e0fbfa23b94a515
+26/11/30 09:24:36 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:37 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /jobs: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /jobs/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /jobs/job: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /jobs/job/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /stages: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /stages/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /stages/stage: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /stages/stage/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /stages/pool: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /stages/pool/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /storage: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /storage/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /storage/rdd: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /storage/rdd/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /environment: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /environment/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /executors: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /executors/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /executors/threadDump: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /executors/threadDump/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /executors/heapHistogram: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /executors/heapHistogram/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /static: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /api: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /jobs/job/kill: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /stages/stage/kill: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ServerInfo: Adding filter to /metrics/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:24:37 INFO ExecutorPodsAllocator: Going to request 3 executors from Kubernetes for ResourceProfile Id: 0, target: 8, known: 5, sharedSlotFromPendingPods: 2147483642.
+26/11/30 09:24:37 INFO ExecutorPodsAllocator: Found 0 reusable PVCs from 0 PVCs
+26/11/30 09:24:37 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:37 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:37 INFO BasicExecutorFeatureStep: Decommissioning not enabled, skipping shutdown script
+26/11/30 09:24:40 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: No executor found for 10.42.59.228:39184
+26/11/30 09:24:40 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Registered executor NettyRpcEndpointRef(spark-client://Executor) (10.42.59.228:44138) with ID 1,  ResourceProfileId 0
+26/11/30 09:24:40 INFO BlockManagerMasterEndpoint: Registering block manager 10.42.59.228:7079 with 9.4 GiB RAM, BlockManagerId(1, 10.42.59.228, 7079, None)
+26/11/30 09:25:06 INFO KubernetesClusterSchedulerBackend: SchedulerBackend is ready for scheduling beginning after waiting maxRegisteredResourcesWaitingTime: 30000000000(ns)
+26/11/30 09:25:06 INFO EventsDriverPlugin: Created mapping file: /opt/spark/spark-job-manager-files/app-id-map/b-eaaa57a3433e48489e0fbfa23b94a515 for instanceId: b-eaaa57a3433e48489e0fbfa23b94a515 user: jirawut resourcePool: default
+26/11/30 09:25:06 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/11/30 09:25:06 INFO SharedState: Warehouse path is 'file:/opt/spark/work-dir/spark-warehouse'.
+26/11/30 09:25:06 INFO ServerInfo: Adding filter to /SQL: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:25:06 INFO ServerInfo: Adding filter to /SQL/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:25:06 INFO ServerInfo: Adding filter to /SQL/execution: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:25:06 INFO ServerInfo: Adding filter to /SQL/execution/json: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:25:06 INFO ServerInfo: Adding filter to /static/sql: io.starburst.spark.job.manager.auth.PluginAuthFilter$SecurePluginAuthFilter
+26/11/30 09:25:07 WARN MetricsConfig: Cannot locate configuration: tried hadoop-metrics2-s3a-file-system.properties,hadoop-metrics2.properties
+26/11/30 09:25:07 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/11/30 09:25:07 INFO MetricsSystemImpl: s3a-file-system metrics system started
+26/11/30 09:25:10 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+26/11/30 09:25:10 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+26/11/30 09:25:10 INFO FileOutputCommitter: File Output Committer Algorithm version is 2
+26/11/30 09:25:10 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/11/30 09:25:10 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/11/30 09:25:10 INFO FileOutputCommitter: File Output Committer Algorithm version is 2
+26/11/30 09:25:10 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/11/30 09:25:10 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/11/30 09:25:10 INFO CodeGenerator: Code generated in 148.464525 ms
+26/11/30 09:25:11 INFO SparkContext: Starting job: parquet at NativeMethodAccessorImpl.java:0
+26/11/30 09:25:11 INFO DAGScheduler: Got job 0 (parquet at NativeMethodAccessorImpl.java:0) with 36 output partitions
+26/11/30 09:25:11 INFO DAGScheduler: Final stage: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0)
+26/11/30 09:25:11 INFO DAGScheduler: Parents of final stage: List()
+26/11/30 09:25:11 INFO DAGScheduler: Missing parents: List()
+26/11/30 09:25:11 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[6] at parquet at NativeMethodAccessorImpl.java:0), which has no missing parents
+26/11/30 09:25:11 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 362.9 KiB, free 2.2 GiB)
+26/11/30 09:25:11 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 118.8 KiB, free 2.2 GiB)
+26/11/30 09:25:11 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on b-eaaa57a3433e48489e0fbfa23b94a515-s:7079 (size: 118.8 KiB, free: 2.2 GiB)
+26/11/30 09:25:11 INFO SparkContext: Created broadcast 0 from broadcast at DAGScheduler.scala:1611
+26/11/30 09:25:11 INFO DAGScheduler: Submitting 36 missing tasks from ResultStage 0 (MapPartitionsRDD[6] at parquet at NativeMethodAccessorImpl.java:0) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14))
+26/11/30 09:25:11 INFO TaskSchedulerImpl: Adding task set 0.0 with 36 tasks resource profile 0
+26/11/30 09:25:11 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (10.42.59.228, executor 1, partition 0, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:11 INFO TaskSetManager: Starting task 1.0 in stage 0.0 (TID 1) (10.42.59.228, executor 1, partition 1, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:11 INFO TaskSetManager: Starting task 2.0 in stage 0.0 (TID 2) (10.42.59.228, executor 1, partition 2, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:11 INFO TaskSetManager: Starting task 3.0 in stage 0.0 (TID 3) (10.42.59.228, executor 1, partition 3, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:11 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on 10.42.59.228:7079 (size: 118.8 KiB, free: 9.4 GiB)
+26/11/30 09:25:24 INFO TaskSetManager: Starting task 4.0 in stage 0.0 (TID 4) (10.42.59.228, executor 1, partition 4, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:24 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 13183 ms on 10.42.59.228 (executor 1) (1/36)
+26/11/30 09:25:24 INFO TaskSetManager: Starting task 5.0 in stage 0.0 (TID 5) (10.42.59.228, executor 1, partition 5, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:24 INFO TaskSetManager: Finished task 2.0 in stage 0.0 (TID 2) in 13181 ms on 10.42.59.228 (executor 1) (2/36)
+26/11/30 09:25:24 INFO TaskSetManager: Starting task 6.0 in stage 0.0 (TID 6) (10.42.59.228, executor 1, partition 6, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:24 INFO TaskSetManager: Finished task 1.0 in stage 0.0 (TID 1) in 13279 ms on 10.42.59.228 (executor 1) (3/36)
+26/11/30 09:25:24 INFO TaskSetManager: Starting task 7.0 in stage 0.0 (TID 7) (10.42.59.228, executor 1, partition 7, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:24 INFO TaskSetManager: Finished task 3.0 in stage 0.0 (TID 3) in 13307 ms on 10.42.59.228 (executor 1) (4/36)
+26/11/30 09:25:32 INFO TaskSetManager: Starting task 8.0 in stage 0.0 (TID 8) (10.42.59.228, executor 1, partition 8, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:32 INFO TaskSetManager: Finished task 5.0 in stage 0.0 (TID 5) in 7958 ms on 10.42.59.228 (executor 1) (5/36)
+26/11/30 09:25:32 INFO TaskSetManager: Starting task 9.0 in stage 0.0 (TID 9) (10.42.59.228, executor 1, partition 9, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:32 INFO TaskSetManager: Finished task 7.0 in stage 0.0 (TID 7) in 8007 ms on 10.42.59.228 (executor 1) (6/36)
+26/11/30 09:25:32 INFO TaskSetManager: Starting task 10.0 in stage 0.0 (TID 10) (10.42.59.228, executor 1, partition 10, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:32 INFO TaskSetManager: Finished task 4.0 in stage 0.0 (TID 4) in 8159 ms on 10.42.59.228 (executor 1) (7/36)
+26/11/30 09:25:32 INFO TaskSetManager: Starting task 11.0 in stage 0.0 (TID 11) (10.42.59.228, executor 1, partition 11, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:32 INFO TaskSetManager: Finished task 6.0 in stage 0.0 (TID 6) in 8063 ms on 10.42.59.228 (executor 1) (8/36)
+26/11/30 09:25:39 INFO TaskSetManager: Starting task 12.0 in stage 0.0 (TID 12) (10.42.59.228, executor 1, partition 12, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:39 INFO TaskSetManager: Finished task 8.0 in stage 0.0 (TID 8) in 7464 ms on 10.42.59.228 (executor 1) (9/36)
+26/11/30 09:25:40 INFO TaskSetManager: Starting task 13.0 in stage 0.0 (TID 13) (10.42.59.228, executor 1, partition 13, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:40 INFO TaskSetManager: Finished task 11.0 in stage 0.0 (TID 11) in 7371 ms on 10.42.59.228 (executor 1) (10/36)
+26/11/30 09:25:40 INFO TaskSetManager: Starting task 14.0 in stage 0.0 (TID 14) (10.42.59.228, executor 1, partition 14, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:40 INFO TaskSetManager: Finished task 10.0 in stage 0.0 (TID 10) in 7538 ms on 10.42.59.228 (executor 1) (11/36)
+26/11/30 09:25:40 INFO TaskSetManager: Starting task 15.0 in stage 0.0 (TID 15) (10.42.59.228, executor 1, partition 15, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:40 INFO TaskSetManager: Finished task 9.0 in stage 0.0 (TID 9) in 7761 ms on 10.42.59.228 (executor 1) (12/36)
+26/11/30 09:25:47 INFO TaskSetManager: Starting task 16.0 in stage 0.0 (TID 16) (10.42.59.228, executor 1, partition 16, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:47 INFO TaskSetManager: Finished task 12.0 in stage 0.0 (TID 12) in 7268 ms on 10.42.59.228 (executor 1) (13/36)
+26/11/30 09:25:47 INFO TaskSetManager: Starting task 17.0 in stage 0.0 (TID 17) (10.42.59.228, executor 1, partition 17, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:47 INFO TaskSetManager: Finished task 13.0 in stage 0.0 (TID 13) in 7162 ms on 10.42.59.228 (executor 1) (14/36)
+26/11/30 09:25:47 INFO TaskSetManager: Starting task 18.0 in stage 0.0 (TID 18) (10.42.59.228, executor 1, partition 18, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:47 INFO TaskSetManager: Finished task 14.0 in stage 0.0 (TID 14) in 7097 ms on 10.42.59.228 (executor 1) (15/36)
+26/11/30 09:25:47 INFO TaskSetManager: Starting task 19.0 in stage 0.0 (TID 19) (10.42.59.228, executor 1, partition 19, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:47 INFO TaskSetManager: Finished task 15.0 in stage 0.0 (TID 15) in 7086 ms on 10.42.59.228 (executor 1) (16/36)
+26/11/30 09:25:54 INFO TaskSetManager: Starting task 20.0 in stage 0.0 (TID 20) (10.42.59.228, executor 1, partition 20, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:54 INFO TaskSetManager: Finished task 17.0 in stage 0.0 (TID 17) in 7027 ms on 10.42.59.228 (executor 1) (17/36)
+26/11/30 09:25:54 INFO TaskSetManager: Starting task 21.0 in stage 0.0 (TID 21) (10.42.59.228, executor 1, partition 21, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:54 INFO TaskSetManager: Finished task 16.0 in stage 0.0 (TID 16) in 7034 ms on 10.42.59.228 (executor 1) (18/36)
+26/11/30 09:25:54 INFO TaskSetManager: Starting task 22.0 in stage 0.0 (TID 22) (10.42.59.228, executor 1, partition 22, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:54 INFO TaskSetManager: Finished task 18.0 in stage 0.0 (TID 18) in 6994 ms on 10.42.59.228 (executor 1) (19/36)
+26/11/30 09:25:54 INFO TaskSetManager: Starting task 23.0 in stage 0.0 (TID 23) (10.42.59.228, executor 1, partition 23, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:25:54 INFO TaskSetManager: Finished task 19.0 in stage 0.0 (TID 19) in 6906 ms on 10.42.59.228 (executor 1) (20/36)
+26/11/30 09:26:00 INFO TaskSetManager: Starting task 24.0 in stage 0.0 (TID 24) (10.42.59.228, executor 1, partition 24, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:00 INFO TaskSetManager: Finished task 21.0 in stage 0.0 (TID 21) in 6792 ms on 10.42.59.228 (executor 1) (21/36)
+26/11/30 09:26:01 INFO TaskSetManager: Starting task 25.0 in stage 0.0 (TID 25) (10.42.59.228, executor 1, partition 25, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:01 INFO TaskSetManager: Finished task 20.0 in stage 0.0 (TID 20) in 6980 ms on 10.42.59.228 (executor 1) (22/36)
+26/11/30 09:26:01 INFO TaskSetManager: Starting task 26.0 in stage 0.0 (TID 26) (10.42.59.228, executor 1, partition 26, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:01 INFO TaskSetManager: Finished task 22.0 in stage 0.0 (TID 22) in 7032 ms on 10.42.59.228 (executor 1) (23/36)
+26/11/30 09:26:01 INFO TaskSetManager: Starting task 27.0 in stage 0.0 (TID 27) (10.42.59.228, executor 1, partition 27, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:01 INFO TaskSetManager: Finished task 23.0 in stage 0.0 (TID 23) in 6964 ms on 10.42.59.228 (executor 1) (24/36)
+26/11/30 09:26:07 INFO TaskSetManager: Starting task 28.0 in stage 0.0 (TID 28) (10.42.59.228, executor 1, partition 28, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:07 INFO TaskSetManager: Finished task 24.0 in stage 0.0 (TID 24) in 6824 ms on 10.42.59.228 (executor 1) (25/36)
+26/11/30 09:26:07 INFO TaskSetManager: Starting task 29.0 in stage 0.0 (TID 29) (10.42.59.228, executor 1, partition 29, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:07 INFO TaskSetManager: Finished task 26.0 in stage 0.0 (TID 26) in 6622 ms on 10.42.59.228 (executor 1) (26/36)
+26/11/30 09:26:08 INFO TaskSetManager: Starting task 30.0 in stage 0.0 (TID 30) (10.42.59.228, executor 1, partition 30, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:08 INFO TaskSetManager: Finished task 25.0 in stage 0.0 (TID 25) in 6840 ms on 10.42.59.228 (executor 1) (27/36)
+26/11/30 09:26:08 INFO TaskSetManager: Starting task 31.0 in stage 0.0 (TID 31) (10.42.59.228, executor 1, partition 31, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:08 INFO TaskSetManager: Finished task 27.0 in stage 0.0 (TID 27) in 6825 ms on 10.42.59.228 (executor 1) (28/36)
+26/11/30 09:26:14 INFO TaskSetManager: Starting task 32.0 in stage 0.0 (TID 32) (10.42.59.228, executor 1, partition 32, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:14 INFO TaskSetManager: Finished task 28.0 in stage 0.0 (TID 28) in 6579 ms on 10.42.59.228 (executor 1) (29/36)
+26/11/30 09:26:14 INFO TaskSetManager: Starting task 33.0 in stage 0.0 (TID 33) (10.42.59.228, executor 1, partition 33, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:14 INFO TaskSetManager: Finished task 29.0 in stage 0.0 (TID 29) in 6806 ms on 10.42.59.228 (executor 1) (30/36)
+26/11/30 09:26:14 INFO TaskSetManager: Starting task 34.0 in stage 0.0 (TID 34) (10.42.59.228, executor 1, partition 34, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:14 INFO TaskSetManager: Finished task 30.0 in stage 0.0 (TID 30) in 6777 ms on 10.42.59.228 (executor 1) (31/36)
+26/11/30 09:26:14 INFO TaskSetManager: Starting task 35.0 in stage 0.0 (TID 35) (10.42.59.228, executor 1, partition 35, PROCESS_LOCAL, 9521 bytes) 
+26/11/30 09:26:14 INFO TaskSetManager: Finished task 31.0 in stage 0.0 (TID 31) in 6722 ms on 10.42.59.228 (executor 1) (32/36)
+26/11/30 09:26:21 INFO TaskSetManager: Finished task 32.0 in stage 0.0 (TID 32) in 6841 ms on 10.42.59.228 (executor 1) (33/36)
+26/11/30 09:26:21 INFO TaskSetManager: Finished task 33.0 in stage 0.0 (TID 33) in 6947 ms on 10.42.59.228 (executor 1) (34/36)
+26/11/30 09:26:21 INFO TaskSetManager: Finished task 34.0 in stage 0.0 (TID 34) in 6986 ms on 10.42.59.228 (executor 1) (35/36)
+26/11/30 09:26:21 INFO TaskSetManager: Finished task 35.0 in stage 0.0 (TID 35) in 7006 ms on 10.42.59.228 (executor 1) (36/36)
+26/11/30 09:26:21 INFO DAGScheduler: ResultStage 0 (parquet at NativeMethodAccessorImpl.java:0) finished in 70.821 s
+26/11/30 09:26:21 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/11/30 09:26:21 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/11/30 09:26:21 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/11/30 09:26:21 INFO DAGScheduler: Job 0 finished: parquet at NativeMethodAccessorImpl.java:0, took 70.861467 s
+26/11/30 09:26:21 INFO FileFormatWriter: Start to commit write Job ddb22e28-704c-4f04-979a-7c427b3ebe02.
+26/11/30 09:26:22 INFO FileFormatWriter: Write Job ddb22e28-704c-4f04-979a-7c427b3ebe02 committed. Elapsed time: 281 ms.
+26/11/30 09:26:22 INFO FileFormatWriter: Finished processing stats for write job ddb22e28-704c-4f04-979a-7c427b3ebe02.
+[bench] hours 0..2 (7,200,000 rows) written in 74s -> s3a://js-demo/perf-bench/benchmark_sparkcal/spark-data/b_detail_ufdr_other_1/h00000
+[bench] done: 3 hours in 75s
+26/11/30 09:26:22 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/11/30 09:26:22 INFO SparkUI: Stopped Spark web UI at https://b-eaaa57a3433e48489e0fbfa23b94a515-s:4440
+26/11/30 09:26:22 INFO KubernetesClusterSchedulerBackend: Shutting down all executors
+26/11/30 09:26:22 INFO KubernetesClusterSchedulerBackend$KubernetesDriverEndpoint: Asking each executor to shut down
+26/11/30 09:26:22 WARN ExecutorPodsWatchSnapshotSource: Kubernetes client has been closed.
+26/11/30 09:26:22 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/11/30 09:26:22 INFO MemoryStore: MemoryStore cleared
+26/11/30 09:26:22 INFO BlockManager: BlockManager stopped
+26/11/30 09:26:22 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/11/30 09:26:22 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/11/30 09:26:22 INFO SparkContext: Successfully stopped SparkContext
+26/11/30 09:26:22 INFO ShutdownHookManager: Shutdown hook called
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/scratch/spark-17a6c69f-95f9-428d-a8bc-7e5e0bfea793/pyspark-45a0c122-7080-450e-881e-10f6b41b1241
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-56438787-31f6-47b6-bda9-1e6c8fe2a6f4
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-8bd3526e-22b2-4ba4-b98d-5c4188b8f6db
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-da157495-1277-43c2-9750-83f59d5e159a
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-a0087984-1427-404a-85fe-893d975e3109
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-a5f75e33-a0e5-4bf8-af1a-ffb7f9fbf028
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-4f4bb9a5-a19e-416e-991e-e4e6934a1e94
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-9b436fe8-47e1-4183-a2df-535820b5122a
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-c8325b66-859d-4655-b0c4-ca0a778c8e00
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/scratch/spark-17a6c69f-95f9-428d-a8bc-7e5e0bfea793
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-0eeae85f-58c2-46cf-b852-226e5589ca9d
+26/11/30 09:26:22 INFO ShutdownHookManager: Deleting directory /tmp/spark-f0397307-092e-4a66-bcfa-3413011f8157
+26/11/30 09:26:22 INFO MetricsSystemImpl: Stopping s3a-file-system metrics system...
+26/11/30 09:26:22 INFO MetricsSystemImpl: s3a-file-system metrics system stopped.
+26/11/30 09:26:22 INFO MetricsSystemImpl: s3a-file-system metrics system shutdown complete.

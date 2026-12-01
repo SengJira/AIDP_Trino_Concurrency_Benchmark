@@ -1,0 +1,81 @@
+DDL: CREATE SCHEMA IF NOT EXISTS js_financial_ice.benchmark_smoke WITH (location = 's3://js-demo/perf-bench/benchma
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_prot_category AS SELECT cast(i AS bigint)
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_prot_type AS SELECT cast(i AS bigint) AS 
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_application_group AS SELECT concat('GRP_'
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_application AS SELECT cast(i AS bigint) A
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_device_info AS SELECT cast(35000000 + (i 
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_detail_ufdr_other_1 (
+72 hourly partitions to load (0 already present), 1,588,000 rows each, parallel=4
+[1/72] 2027-06-01 00:00 loaded in 17s
+[2/72] 2027-06-01 01:00 loaded in 18s
+[3/72] 2027-06-01 02:00 loaded in 19s
+[4/72] 2027-06-01 03:00 loaded in 20s
+[5/72] 2027-06-01 04:00 loaded in 18s
+[6/72] 2027-06-01 05:00 loaded in 17s
+[7/72] 2027-06-01 06:00 loaded in 17s
+[8/72] 2027-06-01 07:00 loaded in 17s
+[9/72] 2027-06-01 08:00 loaded in 19s
+[10/72] 2027-06-01 09:00 loaded in 16s
+[11/72] 2027-06-01 10:00 loaded in 18s
+[12/72] 2027-06-01 11:00 loaded in 18s
+[13/72] 2027-06-01 12:00 loaded in 17s
+[14/72] 2027-06-01 13:00 loaded in 18s
+[15/72] 2027-06-01 14:00 loaded in 16s
+[16/72] 2027-06-01 15:00 loaded in 17s
+[17/72] 2027-06-01 16:00 loaded in 18s
+[18/72] 2027-06-01 17:00 loaded in 17s
+[19/72] 2027-06-01 18:00 loaded in 17s
+[20/72] 2027-06-01 19:00 loaded in 16s
+[21/72] 2027-06-01 20:00 loaded in 17s
+[22/72] 2027-06-01 21:00 loaded in 17s
+[23/72] 2027-06-01 22:00 loaded in 17s
+[24/72] 2027-06-01 23:00 loaded in 16s
+[25/72] 2027-06-02 00:00 loaded in 15s
+[26/72] 2027-06-02 01:00 loaded in 16s
+[27/72] 2027-06-02 02:00 loaded in 17s
+[28/72] 2027-06-02 03:00 loaded in 16s
+[29/72] 2027-06-02 04:00 loaded in 17s
+[30/72] 2027-06-02 05:00 loaded in 17s
+[31/72] 2027-06-02 06:00 loaded in 17s
+[32/72] 2027-06-02 07:00 loaded in 18s
+[33/72] 2027-06-02 08:00 loaded in 18s
+[34/72] 2027-06-02 09:00 loaded in 18s
+[35/72] 2027-06-02 10:00 loaded in 16s
+[36/72] 2027-06-02 11:00 loaded in 16s
+[37/72] 2027-06-02 12:00 loaded in 18s
+[38/72] 2027-06-02 13:00 loaded in 16s
+[39/72] 2027-06-02 14:00 loaded in 16s
+[40/72] 2027-06-02 15:00 loaded in 17s
+[41/72] 2027-06-02 16:00 loaded in 18s
+[42/72] 2027-06-02 17:00 loaded in 18s
+[43/72] 2027-06-02 18:00 loaded in 18s
+[44/72] 2027-06-02 19:00 loaded in 17s
+[45/72] 2027-06-02 20:00 loaded in 18s
+[46/72] 2027-06-02 21:00 loaded in 17s
+[47/72] 2027-06-02 22:00 loaded in 16s
+[48/72] 2027-06-02 23:00 loaded in 18s
+[49/72] 2027-06-03 00:00 loaded in 17s
+[50/72] 2027-06-03 01:00 loaded in 16s
+[51/72] 2027-06-03 02:00 loaded in 17s
+[52/72] 2027-06-03 03:00 loaded in 16s
+[53/72] 2027-06-03 04:00 loaded in 17s
+[54/72] 2027-06-03 05:00 loaded in 16s
+[55/72] 2027-06-03 06:00 loaded in 16s
+[56/72] 2027-06-03 07:00 loaded in 18s
+[57/72] 2027-06-03 08:00 loaded in 17s
+[58/72] 2027-06-03 09:00 loaded in 17s
+[59/72] 2027-06-03 10:00 loaded in 17s
+[60/72] 2027-06-03 11:00 loaded in 16s
+[61/72] 2027-06-03 12:00 loaded in 18s
+[62/72] 2027-06-03 13:00 loaded in 17s
+[63/72] 2027-06-03 14:00 loaded in 19s
+[64/72] 2027-06-03 15:00 loaded in 17s
+[65/72] 2027-06-03 16:00 loaded in 18s
+[66/72] 2027-06-03 17:00 loaded in 17s
+[67/72] 2027-06-03 18:00 loaded in 16s
+[68/72] 2027-06-03 19:00 loaded in 16s
+[69/72] 2027-06-03 20:00 loaded in 17s
+[70/72] 2027-06-03 21:00 loaded in 17s
+[71/72] 2027-06-03 22:00 loaded in 18s
+[72/72] 2027-06-03 23:00 loaded in 16s
+load finished in 308s

@@ -1,0 +1,29 @@
+{
+  "rootGroups": [
+    {
+      "name": "global",
+      "softMemoryLimit": "90%",
+      "hardConcurrencyLimit": 100,
+      "maxQueued": 5000,
+      "subGroups": [
+        {
+          "name": "benchmark",
+          "softMemoryLimit": "80%",
+          "hardConcurrencyLimit": 40,
+          "maxQueued": 2000,
+          "schedulingPolicy": "fair"
+        },
+        {
+          "name": "other",
+          "softMemoryLimit": "20%",
+          "hardConcurrencyLimit": 10,
+          "maxQueued": 200
+        }
+      ]
+    }
+  ],
+  "selectors": [
+    { "user": "bench.*", "group": "global.benchmark" },
+    { "group": "global.other" }
+  ]
+}

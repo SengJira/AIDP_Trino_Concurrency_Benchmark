@@ -1,0 +1,14 @@
+# local tooling and environments
+.tools/
+.venv/
+__pycache__/
+*.pyc
+# credentials
+.env
+*.env
+!.env.example
+# raw JMeter output (kept on disk, not in git)
+jmeter/results/**/results.jtl
+jmeter/results/**/report/
+jmeter/results/**/jmeter.log
+*.jtl
