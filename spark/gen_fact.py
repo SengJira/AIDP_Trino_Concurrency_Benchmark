@@ -35,12 +35,18 @@ select += [f"cast({p}(timestamp_seconds(hour_epoch)) AS int) AS {p}" for p in ("
 fs = spark._jvm.org.apache.hadoop.fs
 hconf = spark._jsc.hadoopConfiguration()
 
+# All chunks write into one partitioned tree; dynamic overwrite replaces only the hours being written,
+# so a reload never duplicates an hour and never removes hours it does not rewrite.
+spark.conf.set("spark.sql.sources.partitionOverwriteMode", "dynamic")
+root = fs.Path(out)
+rfs = root.getFileSystem(hconf)
+if rfs.exists(root) and any(st.getPath().getName().startswith("h") for st in rfs.listStatus(root)):
+    raise SystemExit(f"{out} has per-chunk h* dirs from an older loader layout; remove them before loading")
+
 t_all = time.time()
 for h0 in range(first, first + hours, chunk):
     n = min(chunk, first + hours - h0)
-    path = f"{out}/h{h0:05d}"
-    p = fs.Path(path)
-    p.getFileSystem(hconf).delete(p, True)  # re-running a chunk replaces it
+    path = out
     t0 = time.time()
     # range() splits ids evenly, so with rows % files == 0 each task covers one hour only
     df = spark.range(0, n * rows, numPartitions=n * files)
