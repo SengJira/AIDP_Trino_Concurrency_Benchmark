@@ -3,7 +3,7 @@
 Reproduction of the customer's Starburst/Trino concurrency problem (200 concurrent queries pass slowly,
 350 fail) on the Dell AIDP lab, using the kit in this repository.
 
-> Status: R1–R3, F1, F2, F4 and the request-queue rerun (Q2048) complete. F3 (resource groups) not run: it needs approval for a cluster-wide change.
+> Status: R1–R3, F1, F2, F4 and the request-queue rerun (Q2048) complete. F3 (resource groups) skipped: the customer's cluster has no resource groups configured.
 
 ## Lab under test
 
@@ -123,7 +123,7 @@ Trino stats collected right after each step.
 - Aggregate throughput falls as concurrency rises (0.76 → 0.65 GiB/s from 100 to 200, much lower at 350), so
   the single worker's compute is still the throughput limit.
 
-### Resource-group cap (F3) – not run: changes cluster-wide configuration, needs explicit approval.
+### Resource-group cap (F3) – skipped: the customer does not use resource groups, so it is out of scope for reproducing their setup.
 
 ## Storage vs compute
 
