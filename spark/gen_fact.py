@@ -8,6 +8,7 @@ Each Spark task writes exactly one file into one hour, so every file has a singl
 Confs (spark.bench.*): out, start (YYYY-MM-DD), first.hour, hours, rows.per.hour,
 files.per.hour, hours.per.chunk
 """
+import re
 import time
 from datetime import datetime, timezone
 
@@ -35,12 +36,23 @@ select += [f"cast({p}(timestamp_seconds(hour_epoch)) AS int) AS {p}" for p in ("
 fs = spark._jvm.org.apache.hadoop.fs
 hconf = spark._jsc.hadoopConfiguration()
 
+# Remove earlier chunks that overlap this load's hours, so the register step never sees an hour twice.
+# Chunk dirs are named h<first>-<last>; legacy h<first> dirs are treated as one chunk long.
+root = fs.Path(out)
+rfs = root.getFileSystem(hconf)
+if rfs.exists(root):
+    for st in rfs.listStatus(root):
+        m = re.fullmatch(r"h(\d+)(?:-(\d+))?", st.getPath().getName())
+        if m:
+            lo = int(m.group(1))
+            hi = int(m.group(2)) if m.group(2) else lo + chunk - 1
+            if lo < first + hours and hi >= first:
+                rfs.delete(st.getPath(), True)
+
 t_all = time.time()
 for h0 in range(first, first + hours, chunk):
     n = min(chunk, first + hours - h0)
-    path = f"{out}/h{h0:05d}"
-    p = fs.Path(path)
-    p.getFileSystem(hconf).delete(p, True)  # re-running a chunk replaces it
+    path = f"{out}/h{h0:05d}-{h0 + n - 1:05d}"
     t0 = time.time()
     # range() splits ids evenly, so with rows % files == 0 each task covers one hour only
     df = spark.range(0, n * rows, numPartitions=n * files)
