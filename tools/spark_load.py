@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -168,7 +169,8 @@ def cmd_register(a):
         sys.exit(f"no parquet files under s3://{BUCKET}/{data_prefix(a)}/")
     print(f"{len(files):,} parquet files")
 
-    meta_prefix = f"perf-bench/{a.schema}/{FACT}-meta"
+    # new metadata location per build, so the table Trino has registered stays readable until it is replaced
+    meta_prefix = f"perf-bench/{a.schema}/{FACT}-meta/{time.strftime('%Y%m%dT%H%M%S')}"
     db = ROOT / "runs" / "spark" / f"iceberg-build-{a.schema}.db"
     db.parent.mkdir(parents=True, exist_ok=True)
     cat = load_catalog("build", type="sql", uri=f"sqlite:///{db}", warehouse=f"s3://{BUCKET}/{meta_prefix}", **{
@@ -183,11 +185,6 @@ def cmd_register(a):
         cat.drop_table(ident)
     except Exception:
         pass
-    while True:  # fresh metadata each time so register_table sees one clean history
-        objs = [{"Key": o["Key"]} for o in s3.list_objects_v2(Bucket=BUCKET, Prefix=meta_prefix + "/").get("Contents", [])]
-        if not objs:
-            break
-        s3.delete_objects(Bucket=BUCKET, Delete={"Objects": objs})
 
     schema = iceberg_schema()
     spec = PartitionSpec(*[PartitionField(source_id=schema.find_field(p).field_id, field_id=1000 + i,
