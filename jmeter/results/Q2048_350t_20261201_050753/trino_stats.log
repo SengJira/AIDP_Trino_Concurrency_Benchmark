@@ -1,0 +1,10 @@
+271 benchmark queries, 1 active workers -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_350t_20261201_050753/trino_stats.csv
+states: FAILED USER_CANCELED: 271
+
+phase (seconds)            p50       p90       max
+queued_s                   0.0       0.2       0.5
+analysis_s                 0.1       0.2       0.4
+planning_s                 8.6       9.5       9.8
+exec_s                  4921.3    4940.1    4943.3
+wall_s                  4921.4    4940.5    4943.4
+cpu_s                    358.8     362.4     392.4

@@ -1,0 +1,164 @@
+active workers: 1
+
+=== [1/1] 100 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_100t_20261201_034711 (since 2026-12-01T03:47:11+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 03:47:11 UTC (1796096831895)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      4 in 00:12:48 =    0.0/s Avg: 517164 Min: 61048 Max: 767534 Err:     0 (0.00%) Active: 97 Started: 100 Finished: 3
+summary +     96 in 00:00:25 =    3.8/s Avg: 783823 Min: 770972 Max: 793328 Err:     0 (0.00%) Active: 0 Started: 100 Finished: 100
+summary =    100 in 00:13:14 =    0.1/s Avg: 773156 Min: 61048 Max: 793328 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 04:00:25 UTC (1796097625481)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T03:47:11+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_100t_20261201_034711/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_*/results.jtl
+Q2048_100t_20261201_034711: perf-bench-jmeter=100, perf-bench-trino=100
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_100t_20261201_034711
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q2048_100t_20261201_034711 | 100 | 100 | 100 | 0 (0%) | 793 | 782 / 793 / 793 | - | 0.0 | 600 | 0.76 |
+cooldown 300s
+
+=== [1/1] 150 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_150t_20261201_040535 (since 2026-12-01T04:05:35+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 04:05:35 UTC (1796097935933)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      3 in 00:06:54 =    0.0/s Avg: 244961 Min: 158249 Max: 413772 Err:     0 (0.00%) Active: 148 Started: 150 Finished: 2
+summary +      4 in 00:11:03 =    0.0/s Avg: 740976 Min: 416400 Max: 1076261 Err:     0 (0.00%) Active: 144 Started: 150 Finished: 6
+summary =      7 in 00:17:57 =    0.0/s Avg: 528398 Min: 158249 Max: 1076261 Err:     0 (0.00%)
+summary +     14 in 00:02:28 =    0.1/s Avg: 1167898 Min: 1082516 Max: 1224591 Err:     0 (0.00%) Active: 130 Started: 150 Finished: 20
+summary =     21 in 00:20:25 =    0.0/s Avg: 954731 Min: 158249 Max: 1224591 Err:     0 (0.00%)
+summary +     48 in 00:00:30 =    1.6/s Avg: 1241608 Min: 1225622 Max: 1254147 Err:     0 (0.00%) Active: 82 Started: 150 Finished: 68
+summary =     69 in 00:20:55 =    0.1/s Avg: 1154298 Min: 158249 Max: 1254147 Err:     0 (0.00%)
+summary +     81 in 00:00:23 =    3.5/s Avg: 1273039 Min: 1254545 Max: 1277315 Err:     0 (0.00%) Active: 0 Started: 150 Finished: 150
+summary =    150 in 00:21:18 =    0.1/s Avg: 1218418 Min: 158249 Max: 1277315 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 04:26:53 UTC (1796099213909)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T04:05:35+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_150t_20261201_040535/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_*/results.jtl
+Q2048_150t_20261201_040535: perf-bench-jmeter=150, perf-bench-trino=148
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_150t_20261201_040535
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q2048_150t_20261201_040535 | 150 | 150 | 150 | 0 (0%) | 1,278 | 1,262 / 1,277 / 1,277 | - | 0.0 | 900 | 0.70 |
+cooldown 300s
+
+=== [1/1] 200 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_200t_20261201_043204 (since 2026-12-01T04:32:04+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 04:32:05 UTC (1796099525275)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      7 in 00:20:28 =    0.0/s Avg: 932563 Min: 194464 Max: 1226831 Err:     0 (0.00%) Active: 194 Started: 200 Finished: 6
+summary +     11 in 00:07:59 =    0.0/s Avg: 1444403 Min: 1236551 Max: 1705756 Err:     0 (0.00%) Active: 183 Started: 200 Finished: 17
+summary =     18 in 00:28:26 =    0.0/s Avg: 1245354 Min: 194464 Max: 1705756 Err:     0 (0.00%)
+summary +      5 in 00:00:31 =    0.2/s Avg: 1723330 Min: 1706036 Max: 1736571 Err:     0 (0.00%) Active: 178 Started: 200 Finished: 22
+summary =     23 in 00:28:58 =    0.0/s Avg: 1349262 Min: 194464 Max: 1736571 Err:     0 (0.00%)
+summary +     10 in 00:00:29 =    0.3/s Avg: 1755101 Min: 1738013 Max: 1765661 Err:     0 (0.00%) Active: 168 Started: 200 Finished: 32
+summary =     33 in 00:29:26 =    0.0/s Avg: 1472244 Min: 194464 Max: 1765661 Err:     0 (0.00%)
+summary +     48 in 00:00:29 =    1.7/s Avg: 1780335 Min: 1766566 Max: 1794528 Err:     0 (0.00%) Active: 120 Started: 200 Finished: 80
+summary =     81 in 00:29:55 =    0.0/s Avg: 1654816 Min: 194464 Max: 1794528 Err:     0 (0.00%)
+summary +     38 in 00:00:30 =    1.3/s Avg: 1809551 Min: 1794342 Max: 1824055 Err:     0 (0.00%) Active: 82 Started: 200 Finished: 118
+summary =    119 in 00:30:25 =    0.1/s Avg: 1704227 Min: 194464 Max: 1824055 Err:     0 (0.00%)
+summary +     81 in 00:00:11 =    7.3/s Avg: 1832368 Min: 1825543 Max: 1835834 Err:     0 (0.00%) Active: 0 Started: 200 Finished: 200
+summary =    200 in 00:30:36 =    0.1/s Avg: 1756124 Min: 194464 Max: 1835834 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 05:02:41 UTC (1796101361479)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T04:32:04+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_200t_20261201_043204/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_*/results.jtl
+Q2048_200t_20261201_043204: perf-bench-jmeter=200, perf-bench-trino=198
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_200t_20261201_043204
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q2048_200t_20261201_043204 | 200 | 200 | 200 | 0 (0%) | 1,836 | 1,808 / 1,835 / 1,836 | - | 0.0 | 1,200 | 0.65 |
+cooldown 300s
+
+=== [1/1] 350 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_350t_20261201_050753 (since 2026-12-01T05:07:53+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 05:07:54 UTC (1796101674506)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      8 in 00:03:07 =    0.0/s Avg: 149431 Min: 111989 Max: 185798 Err:     8 (100.00%) Active: 343 Started: 350 Finished: 7
+summary +      3 in 00:02:01 =    0.0/s Avg: 266245 Min: 196016 Max: 306920 Err:     3 (100.00%) Active: 340 Started: 350 Finished: 10
+summary =     11 in 00:05:08 =    0.0/s Avg: 181289 Min: 111989 Max: 306920 Err:    11 (100.00%)
+summary +      3 in 00:00:31 =    0.1/s Avg: 327362 Min: 316700 Max: 338577 Err:     3 (100.00%) Active: 337 Started: 350 Finished: 13
+summary =     14 in 00:05:39 =    0.0/s Avg: 212591 Min: 111989 Max: 338577 Err:    14 (100.00%)
+summary +      3 in 00:00:30 =    0.1/s Avg: 358571 Min: 348885 Max: 368333 Err:     3 (100.00%) Active: 334 Started: 350 Finished: 16
+summary =     17 in 00:06:09 =    0.0/s Avg: 238352 Min: 111989 Max: 368333 Err:    17 (100.00%)
+summary +      3 in 00:00:30 =    0.1/s Avg: 389143 Min: 379134 Max: 399307 Err:     3 (100.00%) Active: 331 Started: 350 Finished: 19
+summary =     20 in 00:06:40 =    0.1/s Avg: 260971 Min: 111989 Max: 399307 Err:    20 (100.00%)
+summary +      3 in 00:00:30 =    0.1/s Avg: 419310 Min: 409256 Max: 429329 Err:     3 (100.00%) Active: 328 Started: 350 Finished: 22
+summary =     23 in 00:07:10 =    0.1/s Avg: 281623 Min: 111989 Max: 429329 Err:    23 (100.00%)
+summary +     10 in 00:03:00 =    0.1/s Avg: 558721 Min: 440159 Max: 608363 Err:    10 (100.00%) Active: 318 Started: 350 Finished: 32
+summary =     33 in 00:10:09 =    0.1/s Avg: 365592 Min: 111989 Max: 608363 Err:    33 (100.00%)
+summary +      2 in 00:03:59 =    0.0/s Avg: 732825 Min: 617955 Max: 847695 Err:     2 (100.00%) Active: 316 Started: 350 Finished: 34
+summary =     35 in 00:14:08 =    0.0/s Avg: 386577 Min: 111989 Max: 847695 Err:    35 (100.00%)
+summary +     19 in 00:24:03 =    0.0/s Avg: 1390456 Min: 856197 Max: 2289894 Err:    19 (100.00%) Active: 297 Started: 350 Finished: 53
+summary =     54 in 00:38:11 =    0.0/s Avg: 739794 Min: 111989 Max: 2289894 Err:    54 (100.00%)
+summary +      3 in 00:00:30 =    0.1/s Avg: 2310811 Min: 2301282 Max: 2320792 Err:     3 (100.00%) Active: 294 Started: 350 Finished: 56
+summary =     57 in 00:38:41 =    0.0/s Avg: 822479 Min: 111989 Max: 2320792 Err:    57 (100.00%)
+summary +      3 in 00:00:28 =    0.1/s Avg: 2339210 Min: 2329628 Max: 2348454 Err:     3 (100.00%) Active: 291 Started: 350 Finished: 59
+summary =     60 in 00:39:09 =    0.0/s Avg: 898316 Min: 111989 Max: 2348454 Err:    60 (100.00%)
+summary +      3 in 00:00:27 =    0.1/s Avg: 2367220 Min: 2358156 Max: 2376268 Err:     3 (100.00%) Active: 288 Started: 350 Finished: 62
+summary =     63 in 00:39:37 =    0.0/s Avg: 968263 Min: 111989 Max: 2376268 Err:    63 (100.00%)
+summary +      8 in 00:20:03 =    0.0/s Avg: 2559460 Min: 2386063 Max: 3579386 Err:     8 (100.00%) Active: 280 Started: 350 Finished: 70
+summary =     71 in 00:59:40 =    0.0/s Avg: 1147553 Min: 111989 Max: 3579386 Err:    71 (100.00%)
+summary +     14 in 00:12:30 =    0.0/s Avg: 3945145 Min: 3587220 Max: 4328488 Err:    14 (100.00%) Active: 266 Started: 350 Finished: 84
+summary =     85 in 01:12:09 =    0.0/s Avg: 1608333 Min: 111989 Max: 4328488 Err:    85 (100.00%)
+summary +      6 in 00:01:26 =    0.1/s Avg: 4368193 Min: 4332036 Max: 4414570 Err:     6 (100.00%) Active: 260 Started: 350 Finished: 90
+summary =     91 in 01:13:35 =    0.0/s Avg: 1790302 Min: 111989 Max: 4414570 Err:    91 (100.00%)
+summary +      2 in 00:00:34 =    0.1/s Avg: 4443141 Min: 4437201 Max: 4449082 Err:     2 (100.00%) Active: 258 Started: 350 Finished: 92
+summary =     93 in 01:14:10 =    0.0/s Avg: 1847352 Min: 111989 Max: 4449082 Err:    93 (100.00%)
+summary +      5 in 00:01:26 =    0.1/s Avg: 4494120 Min: 4452377 Max: 4535363 Err:     5 (100.00%) Active: 253 Started: 350 Finished: 97
+summary =     98 in 01:15:36 =    0.0/s Avg: 1982391 Min: 111989 Max: 4535363 Err:    98 (100.00%)
+summary +      9 in 00:02:35 =    0.1/s Avg: 4603099 Min: 4559661 Max: 4689944 Err:     9 (100.00%) Active: 244 Started: 350 Finished: 106
+summary =    107 in 01:18:11 =    0.0/s Avg: 2202825 Min: 111989 Max: 4689944 Err:   107 (100.00%)
+summary +      1 in 00:00:30 =    0.0/s Avg: 4720660 Min: 4720660 Max: 4720660 Err:     1 (100.00%) Active: 243 Started: 350 Finished: 107
+summary =    108 in 01:18:41 =    0.0/s Avg: 2226138 Min: 111989 Max: 4720660 Err:   108 (100.00%)
+summary +      9 in 00:00:55 =    0.2/s Avg: 4758951 Min: 4730596 Max: 4775609 Err:     9 (100.00%) Active: 234 Started: 350 Finished: 116
+summary =    117 in 01:19:36 =    0.0/s Avg: 2420970 Min: 111989 Max: 4775609 Err:   117 (100.00%)
+summary +      5 in 00:00:33 =    0.2/s Avg: 4795501 Min: 4782867 Max: 4807658 Err:     5 (100.00%) Active: 229 Started: 350 Finished: 121
+summary =    122 in 01:20:09 =    0.0/s Avg: 2518286 Min: 111989 Max: 4807658 Err:   122 (100.00%)
+summary +     13 in 00:00:32 =    0.4/s Avg: 4822651 Min: 4809836 Max: 4840660 Err:    13 (100.00%) Active: 216 Started: 350 Finished: 134
+summary =    135 in 01:20:41 =    0.0/s Avg: 2740188 Min: 111989 Max: 4840660 Err:   135 (100.00%)
+summary +      9 in 00:00:25 =    0.4/s Avg: 4855497 Min: 4847483 Max: 4865286 Err:     9 (100.00%) Active: 207 Started: 350 Finished: 143
+summary =    144 in 01:21:06 =    0.0/s Avg: 2872395 Min: 111989 Max: 4865286 Err:   144 (100.00%)
+summary +     14 in 00:00:30 =    0.5/s Avg: 4884591 Min: 4868378 Max: 4895360 Err:    14 (100.00%) Active: 193 Started: 350 Finished: 157
+summary =    158 in 01:21:36 =    0.0/s Avg: 3050691 Min: 111989 Max: 4895360 Err:   158 (100.00%)
+summary +     45 in 00:00:30 =    1.5/s Avg: 4910457 Min: 4895228 Max: 4925441 Err:    45 (100.00%) Active: 148 Started: 350 Finished: 202
+summary =    203 in 01:22:06 =    0.0/s Avg: 3462954 Min: 111989 Max: 4925441 Err:   203 (100.00%)
+summary +    147 in 00:00:26 =    5.8/s Avg: 4941109 Min: 4926560 Max: 4950943 Err:   147 (100.00%) Active: 0 Started: 350 Finished: 350
+summary =    350 in 01:22:31 =    0.1/s Avg: 4083779 Min: 111989 Max: 4950943 Err:   350 (100.00%)
+Tidying up ...    @ 2026 Dec 1 06:30:25 UTC (1796106625671)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T05:07:53+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_350t_20261201_050753/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_*/results.jtl
+Q2048_350t_20261201_050753: perf-bench-jmeter=350, perf-bench-trino=271
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/Q2048_350t_20261201_050753
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q2048_350t_20261201_050753 | 350 | 350 | 0 | 350 (100%) | 4,951 | - / - / - | 4,908 | 0.0 | 0 | 0.00 |
+
+**Q2048_350t_20261201_050753 errors**
+- 277 x `The operation lasted too long: It took N,N,N milliseconds, but should not have lasted longer than N,N,N milliseconds.`
+- 73 x `java.sql.SQLException: Query failed (#QUERY): Query killed because the cluster is out of memory. Please try again in a few minutes.`

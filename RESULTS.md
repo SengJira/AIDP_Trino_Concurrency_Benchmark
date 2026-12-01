@@ -3,7 +3,7 @@
 Reproduction of the customer's Starburst/Trino concurrency problem (200 concurrent queries pass slowly,
 350 fail) on the Dell AIDP lab, using the kit in this repository.
 
-> Status: R1–R3, F1, F2 and F4 complete. F3 (resource groups) not run: it needs approval for a cluster-wide change.
+> Status: R1–R3, F1, F2, F4 and the request-queue rerun (Q2048) complete. F3 (resource groups) not run: it needs approval for a cluster-wide change.
 
 ## Lab under test
 
@@ -97,6 +97,32 @@ fact-table columns have NDV statistics.
 Statistics change little: planning is about the same, 100 threads lets a few more queries through (58 vs 46,
 within run-to-run spread), and 350 still fails with the same request-queue error.
 
+### Request-queue limit raised to 2048 (Q2048)
+
+The lab owner changed the cluster config and restarted it (default is 1024):
+`exchange.http-client.max-requests-queued-per-destination=2048` and
+`scheduler.http-client.max-requests-queued-per-destination=2048`. Same query set, default session, `sysadmin` role;
+Trino stats collected right after each step.
+
+| Threads | Completed | Within 1 h SLA | OOM-killed | Run time | Wall p50 (completed) | Planning p50 / max | GiB/s | Same threads at 1024 |
+|---:|---:|---:|---:|---:|---:|---|---:|---|
+| 100 | 100 | 100 | 0 | 793 s | 782 s | 5.5 s / 7.0 s | 0.76 | F4: 46 / 54 |
+| 150 | 150 | 150 | 0 | 1,278 s | 1,262 s | 4.4 s / 5.3 s | 0.70 | F4: 16 / 134 |
+| 200 | 200 | 200 | 0 | 1,836 s | 1,808 s | 5.4 s / 6.7 s | 0.65 | R3: 9 / 191 |
+| 350 | 274 | 0 | 76 | 4,951 s | 4,921 s | 8.6 s / 9.8 s | 0.33* | R1b: 3 / 347 |
+
+\* completed queries only (274 × 6 GiB / run time); the 76 killed queries also scanned data before being killed.
+
+- The `Max requests queued per destination` error is gone at every thread count. 200 threads now pass slowly
+  (~30 min per query), which matches the customer's 200-thread behavior.
+- 350 threads hit the next limit, worker memory: 76 queries were killed with
+  "Query killed because the cluster is out of memory" (low-memory killer) between ~15 and ~75 min.
+  The other 274 completed after ~82 min, so the kit's 1 h duration assertion (`sla_ms=3600000`) marks them failed too.
+- Per-query peak user memory stays ~0.55 GiB (p50); the sum of peaks over recorded queries grows from 111 GiB at
+  200 threads to 152 GiB at 350 (271 of 350 recorded; early-killed queries had expired from query history).
+- Aggregate throughput falls as concurrency rises (0.76 → 0.65 GiB/s from 100 to 200, much lower at 350), so
+  the single worker's compute is still the throughput limit.
+
 ### Resource-group cap (F3) – not run: changes cluster-wide configuration, needs explicit approval.
 
 ## Storage vs compute
@@ -121,7 +147,10 @@ scanning the same table (`runs/phase5/s3_read_during_analyze.log`):
   concurrent queries. Per-worker load falls with more workers, and that would explain why the 6+-worker customer
   cluster passes 200 slowly and fails at 350.
 - Remediations that only change planning (`iterative_optimizer_timeout`, broadcast joins, statistics) do not move either limit.
-  Capping concurrency (F3, resource groups) or adding workers does.
+- Raising `max-requests-queued-per-destination` to 2048 (Q2048) removes the queue overflow: 100–200 threads pass,
+  slowly. At 350 the next limit is worker memory (low-memory killer) and queries take > 1 h. Passing 350 needs
+  more memory and compute per query, i.e. more workers, or a concurrency cap (F3, resource groups) that queues
+  the excess instead of running it.
 
 ## Method notes and caveats
 
@@ -148,6 +177,7 @@ tools/run_scenario.sh R2 --threads 350 --role sysadmin --session "iterative_opti
 tools/run_scenario.sh F4 --threads 50 --role sysadmin      # one thread count per call (query history ~15 min)
 tools/run_scenario.sh F1 --threads 350 --role sysadmin --session "join_distribution_type:BROADCAST"
 runs/phase4/analyze_f2.sh && runs/phase4/chain_f2.sh        # F2: ANALYZE, then 100 / 350 / 350+BROADCAST
+runs/phase4/chain_q2048.sh                                  # after max-requests-queued-per-destination=2048: 100/150/200/350
 python tools/s3_read_test.py --endpoint "$S3_ENDPOINT" --objects 2000 --procs "64 128 256"   # raw ObjectScale GiB/s
 .venv/bin/python tools/publish_kibana.py --insecure   # data views + dashboard, exports kibana/*.ndjson
 ```
