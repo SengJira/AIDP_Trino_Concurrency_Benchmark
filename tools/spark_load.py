@@ -161,7 +161,9 @@ def cmd_register(a):
         if tok:
             kw["ContinuationToken"] = tok
         page = s3.list_objects_v2(**kw)
-        files += [f"s3://{BUCKET}/{o['Key']}" for o in page.get("Contents", []) if o["Key"].endswith(".parquet")]
+        # skip Hadoop hidden paths (e.g. .spark-staging-* left by a failed job), as Spark readers do
+        files += [f"s3://{BUCKET}/{o['Key']}" for o in page.get("Contents", []) if o["Key"].endswith(".parquet")
+                  and not any(part[:1] in "._" for part in o["Key"].split("/"))]
         if not page.get("IsTruncated"):
             break
         tok = page["NextContinuationToken"]
