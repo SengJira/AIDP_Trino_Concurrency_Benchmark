@@ -1,0 +1,14 @@
+DDL: CREATE SCHEMA IF NOT EXISTS js_financial_ice.benchmark_smoke WITH (location = 's3://js-demo/perf-bench/benchma
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_prot_category AS SELECT cast(i AS bigint)
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_prot_type AS SELECT cast(i AS bigint) AS 
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_application_group AS SELECT concat('GRP_'
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_application AS SELECT cast(i AS bigint) A
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_lookup_device_info AS SELECT cast(35000000 + (i 
+DDL: CREATE TABLE IF NOT EXISTS js_financial_ice.benchmark_smoke.b_detail_ufdr_other_1 (
+1 hourly partitions to load (0 already present), 2,000,000 rows each, parallel=2
+[1/1] 2027-06-01 00:00 loaded in 19s
+load finished in 19s
+
+Calibration for 2027-06-01 00:00 -> 0.63 GiB, 2,000,000 rows, 338 bytes/row
+For 8.0 GiB/hour use --rows-per-hour 25,401,903
+Full customer range (61 days) at that size ~ 11.4 TiB

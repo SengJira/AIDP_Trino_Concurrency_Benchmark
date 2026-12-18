@@ -1,0 +1,7 @@
+ANALYZE b_lookup_prot_category
+ANALYZE b_lookup_prot_type
+ANALYZE b_lookup_application
+ANALYZE b_lookup_application_group
+ANALYZE b_lookup_device_info
+ANALYZE b_detail_ufdr_other_1
+analyze finished in 5784s rc=0

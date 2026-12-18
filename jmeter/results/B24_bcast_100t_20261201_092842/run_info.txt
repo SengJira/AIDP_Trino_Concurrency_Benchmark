@@ -1,0 +1,5 @@
+threads=100
+ramp=1
+session=join_distribution_type:BROADCAST;iterative_optimizer_timeout:10m
+since=2026-12-01T09:28:42+00:00
+until=2026-12-01T10:16:29+00:00

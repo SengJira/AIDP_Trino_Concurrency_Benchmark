@@ -1,0 +1,11 @@
+72 benchmark queries, 1 active workers -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/.snap_B24_cap20_200t_1796125181/final.csv
+states: FAILED USER_CANCELED: 72
+
+phase (seconds)            p50       p90       max
+queued_s                4500.0    5180.4    5184.0
+analysis_s                 0.0       0.0       0.0
+planning_s                 0.4       0.4       0.4
+exec_s                   564.3     575.8     600.1
+wall_s                  5093.6    5682.9    5684.6
+cpu_s                   1236.0    1263.6    1269.6
+merged 200 queries from 10 snapshots -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_200t_20261201_113942/trino_stats.csv: {'FAILED': 200}

@@ -1,0 +1,10 @@
+350 benchmark queries, 1 active workers -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/R2_350t_20261130_173923/trino_stats.csv
+states: FAILED PERMISSION_DENIED: 350
+
+phase (seconds)            p50       p90       max
+queued_s                   0.0       0.0       0.0
+analysis_s                 0.0       0.0       0.0
+planning_s                 0.0       0.0       0.0
+exec_s                     0.0       0.0       0.0
+wall_s                     0.0       0.0       0.0
+cpu_s                      0.0       0.0       0.0

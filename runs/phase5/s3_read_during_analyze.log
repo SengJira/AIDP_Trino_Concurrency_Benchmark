@@ -1,0 +1,8 @@
+62,241 data files under s3://js-demo/perf-bench/benchmark_reduced/
+procs=  16 objects=400 read=19.5 GiB in 1.1s -> 17.19 GiB/s
+procs=  64 objects=400 read=17.7 GiB in 1.0s -> 17.65 GiB/s
+procs= 128 objects=400 read=17.8 GiB in 1.1s -> 15.83 GiB/s
+62,241 data files under s3://js-demo/perf-bench/benchmark_reduced/
+procs=  64 objects=2000 read=96.4 GiB in 5.8s -> 16.59 GiB/s
+procs= 128 objects=2000 read=95.2 GiB in 5.7s -> 16.56 GiB/s
+procs= 256 objects=2000 read=94.0 GiB in 6.9s -> 13.67 GiB/s

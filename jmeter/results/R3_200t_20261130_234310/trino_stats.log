@@ -1,0 +1,10 @@
+200 benchmark queries, 1 active workers -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/R3_200t_20261130_234310/trino_stats.csv
+states: FAILED REMOTE_TASK_ERROR: 191, FAILED USER_CANCELED: 9
+
+phase (seconds)            p50       p90       max
+queued_s                   0.0       0.0       0.3
+analysis_s                 0.1       0.1       0.2
+planning_s                 3.6       4.2       4.7
+exec_s                     4.8       8.9      78.4
+wall_s                     4.8       8.9      78.4
+cpu_s                      0.0       4.1     363.0

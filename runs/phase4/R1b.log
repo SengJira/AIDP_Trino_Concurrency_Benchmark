@@ -1,0 +1,25 @@
+active workers: 1
+
+=== [1/1] 350 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/R1b_350t_20261130_233132 (since 2026-11-30T23:31:32+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Nov 30 23:31:32 UTC (1796081492920)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary =    350 in 00:00:45 =    7.8/s Avg: 18180 Min: 16893 Max: 44973 Err:   347 (99.14%)
+Tidying up ...    @ 2026 Nov 30 23:32:18 UTC (1796081538118)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-11-30T23:31:32+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/R1b_350t_20261130_233132/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/R1b_*/results.jtl
+R1b_350t_20261130_233132: perf-bench-jmeter=350, perf-bench-trino=350
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/R1b_350t_20261130_233132
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R1b_350t_20261130_233132 | 350 | 350 | 3 | 347 (99%) | 45 | 45 / 45 / 45 | 18 | 0.0 | 18 | 0.40 |
+
+**R1b_350t_20261130_233132 errors**
+- 347 x `java.sql.SQLException: Query failed (#QUERY): Max requests queued per destination N exceeded for HttpDestination[oejc.Origin@bNcNaN[URL`

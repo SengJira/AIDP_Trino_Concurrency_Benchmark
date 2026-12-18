@@ -1,0 +1,5 @@
+threads=350
+ramp=1
+session=join_distribution_type:BROADCAST
+since=2026-12-01T00:19:04+00:00
+until=2026-12-01T00:19:37+00:00
