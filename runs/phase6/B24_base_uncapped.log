@@ -1,0 +1,29 @@
+active workers: 1
+
+=== [1/1] 100 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_uncapped_100t_20261201_103208 (since 2026-12-01T10:32:08+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 10:32:09 UTC (1796121129367)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      9 in 00:50:22 =    0.0/s Avg: 2811122 Min: 1865076 Max: 3021248 Err:     0 (0.00%) Active: 92 Started: 100 Finished: 8
+summary +     31 in 00:00:29 =    1.1/s Avg: 3037037 Min: 3021136 Max: 3050380 Err:     0 (0.00%) Active: 61 Started: 100 Finished: 39
+summary =     40 in 00:50:51 =    0.0/s Avg: 2986206 Min: 1865076 Max: 3050380 Err:     0 (0.00%)
+summary +     60 in 00:00:12 =    5.0/s Avg: 3059003 Min: 3050558 Max: 3062743 Err:     0 (0.00%) Active: 0 Started: 100 Finished: 100
+summary =    100 in 00:51:03 =    0.0/s Avg: 3029884 Min: 1865076 Max: 3062743 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 11:23:12 UTC (1796124192307)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T10:32:08+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_uncapped_100t_20261201_103208/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_uncapped_*/results.jtl
+B24_base_uncapped_100t_20261201_103208: perf-bench-jmeter=100, perf-bench-trino=100
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_uncapped_100t_20261201_103208
+wall_s                  3054.5    3060.3    3061.5
+cpu_s                   1270.2    1274.5    1287.6
+merged 100 queries from 6 snapshots -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_uncapped_100t_20261201_103208/trino_stats.csv: {'FAILED': 100}
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B24_base_uncapped_100t_20261201_103208 | 100 | 100 | 100 | 0 (0%) | 3,063 | 3,056 / 3,062 / 3,063 | - | 0.0 | 2,400 | 0.78 |

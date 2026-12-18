@@ -1,0 +1,27 @@
+active workers: 1
+
+=== [1/1] 30 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_capcheck_30t_20261201_102703 (since 2026-12-01T10:27:03+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 10:27:04 UTC (1796120824269)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     10 in 00:00:56 =    0.2/s Avg: 47463 Min: 31384 Max: 55604 Err:     0 (0.00%) Active: 21 Started: 30 Finished: 9
+summary +     20 in 00:00:16 =    1.2/s Avg: 65713 Min: 55536 Max: 71226 Err:     0 (0.00%) Active: 0 Started: 30 Finished: 30
+summary =     30 in 00:01:12 =    0.4/s Avg: 59630 Min: 31384 Max: 71226 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 10:28:16 UTC (1796120896492)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T10:27:03+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_capcheck_30t_20261201_102703/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_capcheck_*/results.jtl
+B24_capcheck_30t_20261201_102703: perf-bench-jmeter=30, perf-bench-trino=30
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_capcheck_30t_20261201_102703
+wall_s                    61.4      70.5      70.6
+cpu_s                    103.5     117.7     120.0
+merged 30 queries from 1 snapshots -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_capcheck_30t_20261201_102703/trino_stats.csv: {'FAILED': 30}
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B24_capcheck_30t_20261201_102703 | 30 | 30 | 30 | 0 (0%) | 72 | 62 / 71 / 71 | - | 0.0 | 45 | 0.62 |

@@ -3,15 +3,15 @@
 Pull per-query timings for a benchmark run from Trino and summarise where the time went:
 queued (resource groups) / analysis + planning (optimizer) / execution, plus errors.
 
-Run it RIGHT AFTER each run: system.runtime.queries only keeps recent queries
-(query.max-history, default 100, and query.min-expire-age, default 15m). For 200+ query
+Reads the coordinator's REST query list (/v1/query), which keeps only recent queries
+(query.max-history, default 100, and query.min-expire-age, default 15m): run it during and RIGHT AFTER each run. For 200+ query
 runs raise query.max-history on the coordinator (e.g. 2000) or use Starburst query history.
 
   python collect_trino_stats.py --host trino.lab --user me --ask-password \
       --since 2026-12-01T09:00:00+07:00 -o run_200_trino.csv [--details]
 
---details also calls the REST API /v1/query/<id> for CPU time, physical input bytes and
-peak memory (needs a user allowed to view those queries).
+--details also calls the REST API /v1/query/<id> for CPU time, physical input bytes and rows,
+and peak memory (needs a user allowed to view those queries).
 """
 import argparse
 import csv
@@ -59,66 +59,67 @@ def main():
     p.add_argument("--until", help="ISO time with offset (default: now)")
     p.add_argument("--query-user", help="only queries from this user (default: --user)")
     p.add_argument("--details", action="store_true")
+    p.add_argument("--workers", type=int, default=1, help="active workers, for per-worker rates (lab: 1)")
     p.add_argument("-o", "--output", default="trino_query_stats.csv")
     a = p.parse_args()
 
-    import trino
+    import datetime as dt
+    import requests
     pw = a.password or os.environ.get("TRINO_PASSWORD")
     if a.ask_password and not pw:
         pw = getpass.getpass("Trino password: ")
-    kw = dict(host=a.host, port=a.port, user=a.user, catalog="system", schema="runtime")
-    scheme = "http"
+    scheme = "https" if (pw or a.https) else "http"
+    base = f"{scheme}://{a.host}:{a.port}"
+    s = requests.Session()
+    s.headers["X-Trino-User"] = a.user
     if pw:
-        kw.update(http_scheme="https", auth=trino.auth.BasicAuthentication(a.user, pw))
-        scheme = "https"
-    elif a.https:
-        kw["http_scheme"] = scheme = "https"
-    if a.insecure:
-        kw["verify"] = False
-    cur = trino.dbapi.connect(**kw).cursor()
-
-    cur.execute("SELECT count(*) FROM system.runtime.nodes WHERE coordinator = false AND state = 'active'")
-    workers = cur.fetchone()[0]
-
-    until = f"AND created <= from_iso8601_timestamp('{a.until}')" if a.until else ""
-    cur.execute(f"""
-        SELECT query_id, state, resource_group_id, queued_time_ms, analysis_time_ms, planning_time_ms,
-               created, started, "end", error_type, error_code
-        FROM system.runtime.queries
-        WHERE query LIKE '%{MARKER}%' AND query NOT LIKE '%system.runtime.queries%'
-          AND "user" = '{a.query_user or a.user}'
-          AND created >= from_iso8601_timestamp('{a.since}') {until}
-        ORDER BY created""")
-    cols = [d[0] for d in cur.description]
-    rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+        s.auth = (a.user, pw)
+    s.verify = not a.insecure
+    # REST API, not system.runtime.queries: SQL from this user would wait behind the benchmark in its resource group.
+    ts = lambda v: dt.datetime.fromisoformat(v.replace("Z", "+00:00")) if v else None
+    since, until = ts(a.since), ts(a.until)
+    quser = a.query_user or a.user
+    listing = s.get(f"{base}/v1/query", timeout=120)
+    listing.raise_for_status()
+    rows = []
+    for q in listing.json():
+        st = q.get("queryStats") or {}
+        created = ts(st.get("createTime"))
+        if (MARKER not in q.get("query", "") or "system.runtime.queries" in q.get("query", "")
+                or (q.get("session") or {}).get("user") != quser or not created or created < since
+                or (until and created > until)):
+            continue
+        rows.append({"query_id": q["queryId"], "state": q["state"],
+                     "resource_group_id": ".".join(q.get("resourceGroupId") or []),
+                     "created": created, "started": None, "end": ts(st.get("endTime")),
+                     "error_type": q.get("errorType"), "error_code": (q.get("errorCode") or {}).get("name"),
+                     "queued_s": dur_s(st.get("queuedTime")) or 0, "analysis_s": dur_s(st.get("analysisTime")) or 0,
+                     "planning_s": dur_s(st.get("planningTime")) or 0, "cpu_s": dur_s(st.get("totalCpuTime")),
+                     "physical_input_gib": (size_b(st.get("physicalInputDataSize")) or 0) / 2**30,
+                     "peak_user_mem_gib": (size_b(st.get("peakUserMemoryReservation")) or 0) / 2**30})
+    rows.sort(key=lambda r: r["created"])
     if not rows:
-        sys.exit("no benchmark queries found in system.runtime.queries for that window "
-                 "(already expired? see query.max-history)")
-
-    for r in rows:
-        r["resource_group_id"] = ".".join(r["resource_group_id"] or [])
-        end = r["end"]
-        r["wall_s"] = (end - r["created"]).total_seconds() if end else None
-        r["exec_s"] = (end - r["started"]).total_seconds() if end and r["started"] else None
-        for k in ("queued_time_ms", "analysis_time_ms", "planning_time_ms"):
-            r[k.replace("_time_ms", "_s")] = (r.pop(k) or 0) / 1000
+        sys.exit("no benchmark queries found in the coordinator's query list for that window (already expired?)")
+    workers = a.workers
 
     if a.details:
-        import requests
-        s = requests.Session()
-        s.headers["X-Trino-User"] = a.user
-        if pw:
-            s.auth = (a.user, pw)
-        s.verify = not a.insecure
-        base = f"{scheme}://{a.host}:{a.port}"
         for r in rows:
             try:
-                qs = s.get(f"{base}/v1/query/{r['query_id']}", timeout=30).json().get("queryStats", {})
+                info = s.get(f"{base}/v1/query/{r['query_id']}", timeout=60).json()
+                qs = info.get("queryStats", {})
+                r["started"] = ts(qs.get("executionStartTime"))
+                r["end"] = ts(qs.get("endTime")) or r["end"]
+                r["error_type"] = info.get("errorType") or r["error_type"]
+                r["error_code"] = (info.get("errorCode") or {}).get("name") or r["error_code"]
                 r["cpu_s"] = dur_s(qs.get("totalCpuTime"))
                 r["physical_input_gib"] = (size_b(qs.get("physicalInputDataSize")) or 0) / 2**30
+                r["physical_input_rows"] = qs.get("physicalInputPositions")
                 r["peak_user_mem_gib"] = (size_b(qs.get("peakUserMemoryReservation")) or 0) / 2**30
             except Exception as e:  # keep going; details are optional
                 r["details_error"] = str(e)[:120]
+    for r in rows:
+        r["wall_s"] = (r["end"] - r["created"]).total_seconds() if r["end"] else None
+        r["exec_s"] = (r["end"] - r["started"]).total_seconds() if r["end"] and r["started"] else None
 
     keys = list(dict.fromkeys(k for r in rows for k in r))
     with open(a.output, "w", newline="", encoding="utf-8") as f:
@@ -139,11 +140,14 @@ def main():
             print(f"{k:<20}" + "".join(f"{(pct(xs, q) or 0):>10.1f}" for q in (0.5, 0.9, 1.0)))
     if a.details:
         gib = sum(r.get("physical_input_gib") or 0 for r in rows)
+        nrows = sum(r.get("physical_input_rows") or 0 for r in rows)
         ok = [r for r in rows if r["state"] == "FINISHED" and r["created"] and r["end"]]
         if ok:
             span = (max(r["end"] for r in ok) - min(r["created"] for r in rows)).total_seconds()
             print(f"\nphysical input {gib:,.0f} GiB over {span:,.0f}s -> {gib / span:.2f} GiB/s "
                   f"({gib / span / max(workers, 1):.2f} GiB/s per worker)")
+            print(f"rows read {nrows:,.0f} -> {nrows / span:,.0f} rows/s "
+                  f"({nrows / span / max(workers, 1):,.0f} rows/s per worker)")
 
 
 if __name__ == "__main__":

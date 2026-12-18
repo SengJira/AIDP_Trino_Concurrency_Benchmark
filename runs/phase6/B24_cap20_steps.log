@@ -1,0 +1,188 @@
+active workers: 1
+
+=== [1/1] 200 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_200t_20261201_113942 (since 2026-12-01T11:39:42+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 11:39:42 UTC (1796125182563)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:08:18 =    0.0/s Avg: 498233 Min: 498233 Max: 498233 Err:     0 (0.00%) Active: 200 Started: 200 Finished: 0
+summary +     19 in 00:01:30 =    0.2/s Avg: 578791 Min: 499477 Max: 588107 Err:     0 (0.00%) Active: 181 Started: 200 Finished: 19
+summary =     20 in 00:09:49 =    0.0/s Avg: 574763 Min: 498233 Max: 588107 Err:     0 (0.00%)
+summary +      8 in 00:09:29 =    0.0/s Avg: 1115635 Min: 1004256 Max: 1157280 Err:     0 (0.00%) Active: 173 Started: 200 Finished: 27
+summary =     28 in 00:19:18 =    0.0/s Avg: 729298 Min: 498233 Max: 1157280 Err:     0 (0.00%)
+summary +     35 in 00:18:04 =    0.0/s Avg: 1561833 Min: 1157222 Max: 2241354 Err:     0 (0.00%) Active: 138 Started: 200 Finished: 62
+summary =     63 in 00:37:22 =    0.0/s Avg: 1191817 Min: 498233 Max: 2241354 Err:     0 (0.00%)
+summary +      5 in 00:00:56 =    0.1/s Avg: 2278658 Min: 2243790 Max: 2297089 Err:     0 (0.00%) Active: 133 Started: 200 Finished: 67
+summary =     68 in 00:38:18 =    0.0/s Avg: 1271732 Min: 498233 Max: 2297089 Err:     0 (0.00%)
+summary +     12 in 00:00:31 =    0.4/s Avg: 2315974 Min: 2302205 Max: 2328371 Err:     0 (0.00%) Active: 121 Started: 200 Finished: 79
+summary =     80 in 00:38:49 =    0.0/s Avg: 1428368 Min: 498233 Max: 2328371 Err:     0 (0.00%)
+summary +      1 in 00:05:32 =    0.0/s Avg: 2660733 Min: 2660733 Max: 2660733 Err:     0 (0.00%) Active: 120 Started: 200 Finished: 80
+summary =     81 in 00:44:21 =    0.0/s Avg: 1443583 Min: 498233 Max: 2660733 Err:     0 (0.00%)
+summary +     15 in 00:03:58 =    0.1/s Avg: 2849586 Min: 2665430 Max: 2899125 Err:     0 (0.00%) Active: 105 Started: 200 Finished: 95
+summary =     96 in 00:48:19 =    0.0/s Avg: 1663271 Min: 498233 Max: 2899125 Err:     0 (0.00%)
+summary +     17 in 00:09:30 =    0.0/s Avg: 3275348 Min: 2898906 Max: 3468624 Err:     0 (0.00%) Active: 88 Started: 200 Finished: 112
+summary =    113 in 00:57:49 =    0.0/s Avg: 1905796 Min: 498233 Max: 3468624 Err:     0 (0.00%)
+summary +     11 in 00:08:02 =    0.0/s Avg: 3617151 Min: 3470855 Max: 3951552 Err:     0 (0.00%) Active: 77 Started: 200 Finished: 123
+summary =    124 in 01:05:52 =    0.0/s Avg: 2057609 Min: 498233 Max: 3951552 Err:     0 (0.00%)
+summary +      9 in 00:01:26 =    0.1/s Avg: 3997319 Min: 3959972 Max: 4037119 Err:     0 (0.00%) Active: 68 Started: 200 Finished: 132
+summary =    133 in 01:07:17 =    0.0/s Avg: 2188868 Min: 498233 Max: 4037119 Err:     0 (0.00%)
+summary +     10 in 00:07:35 =    0.0/s Avg: 4155810 Min: 4041964 Max: 4492402 Err:     0 (0.00%) Active: 58 Started: 200 Finished: 142
+summary =    143 in 01:14:53 =    0.0/s Avg: 2326416 Min: 498233 Max: 4492402 Err:     0 (0.00%)
+summary +      1 in 00:00:28 =    0.0/s Avg: 4520494 Min: 4520494 Max: 4520494 Err:     0 (0.00%) Active: 57 Started: 200 Finished: 143
+summary =    144 in 01:15:21 =    0.0/s Avg: 2341653 Min: 498233 Max: 4520494 Err:     0 (0.00%)
+summary +      4 in 00:00:31 =    0.1/s Avg: 4537669 Min: 4522079 Max: 4551683 Err:     0 (0.00%) Active: 53 Started: 200 Finished: 147
+summary =    148 in 01:15:52 =    0.0/s Avg: 2401005 Min: 498233 Max: 4551683 Err:     0 (0.00%)
+summary +      5 in 00:01:00 =    0.1/s Avg: 4578199 Min: 4553870 Max: 4612234 Err:     0 (0.00%) Active: 48 Started: 200 Finished: 152
+summary =    153 in 01:16:53 =    0.0/s Avg: 2472155 Min: 498233 Max: 4612234 Err:     0 (0.00%)
+summary +     10 in 00:07:26 =    0.0/s Avg: 4729544 Min: 4617740 Max: 5057828 Err:     0 (0.00%) Active: 38 Started: 200 Finished: 162
+summary =    163 in 01:24:18 =    0.0/s Avg: 2610645 Min: 498233 Max: 5057828 Err:     0 (0.00%)
+summary +      5 in 00:01:03 =    0.1/s Avg: 5108859 Min: 5096301 Max: 5120511 Err:     0 (0.00%) Active: 33 Started: 200 Finished: 167
+summary =    168 in 01:25:21 =    0.0/s Avg: 2684997 Min: 498233 Max: 5120511 Err:     0 (0.00%)
+summary +     13 in 00:05:59 =    0.0/s Avg: 5196597 Min: 5123414 Max: 5479464 Err:     0 (0.00%) Active: 20 Started: 200 Finished: 180
+summary =    181 in 01:31:20 =    0.0/s Avg: 2865388 Min: 498233 Max: 5479464 Err:     0 (0.00%)
+summary +      1 in 00:00:29 =    0.0/s Avg: 5508257 Min: 5508257 Max: 5508257 Err:     0 (0.00%) Active: 19 Started: 200 Finished: 181
+summary =    182 in 01:31:49 =    0.0/s Avg: 2879909 Min: 498233 Max: 5508257 Err:     0 (0.00%)
+summary +      5 in 00:02:30 =    0.0/s Avg: 5645554 Min: 5612662 Max: 5658346 Err:     0 (0.00%) Active: 14 Started: 200 Finished: 186
+summary =    187 in 01:34:19 =    0.0/s Avg: 2953857 Min: 498233 Max: 5658346 Err:     0 (0.00%)
+summary +      6 in 00:00:32 =    0.2/s Avg: 5672069 Min: 5663247 Max: 5690330 Err:     0 (0.00%) Active: 8 Started: 200 Finished: 192
+summary =    193 in 01:34:51 =    0.0/s Avg: 3038361 Min: 498233 Max: 5690330 Err:     0 (0.00%)
+summary +      7 in 00:00:01 =    5.9/s Avg: 5691118 Min: 5690369 Max: 5691679 Err:     0 (0.00%) Active: 0 Started: 200 Finished: 200
+summary =    200 in 01:34:52 =    0.0/s Avg: 3131207 Min: 498233 Max: 5691679 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 13:14:34 UTC (1796130874669)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T11:39:42+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_200t_20261201_113942/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_*/results.jtl
+B24_cap20_200t_20261201_113942: perf-bench-jmeter=200, perf-bench-trino=200
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_200t_20261201_113942
+wall_s                  5093.6    5682.9    5684.6
+cpu_s                   1236.0    1263.6    1269.6
+merged 200 queries from 10 snapshots -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_200t_20261201_113942/trino_stats.csv: {'FAILED': 200}
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B24_cap20_200t_20261201_113942 | 200 | 200 | 200 | 0 (0%) | 5,692 | 3,062 / 5,231 / 5,692 | - | 0.0 | 4,800 | 0.84 |
+active workers: 1
+
+=== [1/1] 350 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_350t_20261201_131942 (since 2026-12-01T13:19:42+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 13:19:42 UTC (1796131182877)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      2 in 00:08:18 =    0.0/s Avg: 496707 Min: 495758 Max: 497657 Err:     0 (0.00%) Active: 349 Started: 350 Finished: 1
+summary +     12 in 00:01:30 =    0.1/s Avg: 583088 Min: 580084 Max: 586441 Err:     0 (0.00%) Active: 337 Started: 350 Finished: 13
+summary =     14 in 00:09:47 =    0.0/s Avg: 570748 Min: 495758 Max: 586441 Err:     0 (0.00%)
+summary +     14 in 00:09:34 =    0.0/s Avg: 893354 Min: 586719 Max: 1159989 Err:     0 (0.00%) Active: 323 Started: 350 Finished: 27
+summary =     28 in 00:19:21 =    0.0/s Avg: 732051 Min: 495758 Max: 1159989 Err:     0 (0.00%)
+summary +     20 in 00:09:32 =    0.0/s Avg: 1372209 Min: 1162009 Max: 1732730 Err:     0 (0.00%) Active: 303 Started: 350 Finished: 47
+summary =     48 in 00:28:53 =    0.0/s Avg: 998783 Min: 495758 Max: 1732730 Err:     0 (0.00%)
+summary +     12 in 00:00:24 =    0.5/s Avg: 1745551 Min: 1738282 Max: 1756688 Err:     0 (0.00%) Active: 291 Started: 350 Finished: 59
+summary =     60 in 00:29:17 =    0.0/s Avg: 1148137 Min: 495758 Max: 1756688 Err:     0 (0.00%)
+summary +      3 in 00:08:01 =    0.0/s Avg: 2164097 Min: 2125525 Max: 2237072 Err:     0 (0.00%) Active: 288 Started: 350 Finished: 62
+summary =     63 in 00:37:18 =    0.0/s Avg: 1196516 Min: 495758 Max: 2237072 Err:     0 (0.00%)
+summary +     15 in 00:01:32 =    0.2/s Avg: 2309368 Min: 2280999 Max: 2329428 Err:     0 (0.00%) Active: 273 Started: 350 Finished: 77
+summary =     78 in 00:38:50 =    0.0/s Avg: 1410526 Min: 495758 Max: 2329428 Err:     0 (0.00%)
+summary +      3 in 00:05:57 =    0.0/s Avg: 2453401 Min: 2329450 Max: 2687029 Err:     0 (0.00%) Active: 270 Started: 350 Finished: 80
+summary =     81 in 00:44:47 =    0.0/s Avg: 1449151 Min: 495758 Max: 2687029 Err:     0 (0.00%)
+summary +      3 in 00:02:30 =    0.0/s Avg: 2772985 Min: 2687854 Max: 2836995 Err:     0 (0.00%) Active: 267 Started: 350 Finished: 83
+summary =     84 in 00:47:18 =    0.0/s Avg: 1496431 Min: 495758 Max: 2836995 Err:     0 (0.00%)
+summary +      8 in 00:01:00 =    0.1/s Avg: 2870090 Min: 2839784 Max: 2897184 Err:     0 (0.00%) Active: 259 Started: 350 Finished: 91
+summary =     92 in 00:48:18 =    0.0/s Avg: 1615879 Min: 495758 Max: 2897184 Err:     0 (0.00%)
+summary +     11 in 00:07:31 =    0.0/s Avg: 3007038 Min: 2900631 Max: 3347935 Err:     0 (0.00%) Active: 248 Started: 350 Finished: 102
+summary =    103 in 00:55:49 =    0.0/s Avg: 1764450 Min: 495758 Max: 3347935 Err:     0 (0.00%)
+summary +      4 in 00:01:01 =    0.1/s Avg: 3401555 Min: 3397057 Max: 3408837 Err:     0 (0.00%) Active: 244 Started: 350 Finished: 106
+summary =    107 in 00:56:50 =    0.0/s Avg: 1825650 Min: 495758 Max: 3408837 Err:     0 (0.00%)
+summary +      4 in 00:00:59 =    0.1/s Avg: 3449879 Min: 3418267 Max: 3467394 Err:     0 (0.00%) Active: 240 Started: 350 Finished: 110
+summary =    111 in 00:57:48 =    0.0/s Avg: 1884181 Min: 495758 Max: 3467394 Err:     0 (0.00%)
+summary +      9 in 00:00:34 =    0.3/s Avg: 3481718 Min: 3471834 Max: 3501921 Err:     0 (0.00%) Active: 231 Started: 350 Finished: 119
+summary =    120 in 00:58:23 =    0.0/s Avg: 2003996 Min: 495758 Max: 3501921 Err:     0 (0.00%)
+summary +      4 in 00:07:30 =    0.0/s Avg: 3876144 Min: 3820292 Max: 3952022 Err:     0 (0.00%) Active: 227 Started: 350 Finished: 123
+summary =    124 in 01:05:53 =    0.0/s Avg: 2064388 Min: 495758 Max: 3952022 Err:     0 (0.00%)
+summary +      4 in 00:00:29 =    0.1/s Avg: 3969220 Min: 3960107 Max: 3981207 Err:     0 (0.00%) Active: 223 Started: 350 Finished: 127
+summary =    128 in 01:06:21 =    0.0/s Avg: 2123914 Min: 495758 Max: 3981207 Err:     0 (0.00%)
+summary +      2 in 00:00:58 =    0.0/s Avg: 4035555 Min: 4032346 Max: 4038764 Err:     0 (0.00%) Active: 221 Started: 350 Finished: 129
+summary =    130 in 01:07:19 =    0.0/s Avg: 2153324 Min: 495758 Max: 4038764 Err:     0 (0.00%)
+summary +      9 in 00:00:28 =    0.3/s Avg: 4054812 Min: 4042672 Max: 4067025 Err:     0 (0.00%) Active: 212 Started: 350 Finished: 138
+summary =    139 in 01:07:47 =    0.0/s Avg: 2276442 Min: 495758 Max: 4067025 Err:     0 (0.00%)
+summary +      3 in 00:05:32 =    0.0/s Avg: 4285859 Min: 4069258 Max: 4398774 Err:     0 (0.00%) Active: 209 Started: 350 Finished: 141
+summary =    142 in 01:13:19 =    0.0/s Avg: 2318894 Min: 495758 Max: 4398774 Err:     0 (0.00%)
+summary +      8 in 00:03:29 =    0.0/s Avg: 4543461 Min: 4485481 Max: 4608084 Err:     0 (0.00%) Active: 201 Started: 350 Finished: 149
+summary =    150 in 01:16:49 =    0.0/s Avg: 2437538 Min: 495758 Max: 4608084 Err:     0 (0.00%)
+summary +      8 in 00:00:30 =    0.3/s Avg: 4626726 Min: 4615818 Max: 4638261 Err:     0 (0.00%) Active: 193 Started: 350 Finished: 157
+summary =    158 in 01:17:19 =    0.0/s Avg: 2548383 Min: 495758 Max: 4638261 Err:     0 (0.00%)
+summary +      5 in 00:06:59 =    0.0/s Avg: 4852453 Min: 4639756 Max: 5057395 Err:     0 (0.00%) Active: 188 Started: 350 Finished: 162
+summary =    163 in 01:24:18 =    0.0/s Avg: 2619060 Min: 495758 Max: 5057395 Err:     0 (0.00%)
+summary +     13 in 00:02:32 =    0.1/s Avg: 5153531 Min: 5095268 Max: 5209467 Err:     0 (0.00%) Active: 175 Started: 350 Finished: 175
+summary =    176 in 01:26:50 =    0.0/s Avg: 2806265 Min: 495758 Max: 5209467 Err:     0 (0.00%)
+summary +     13 in 00:08:30 =    0.0/s Avg: 5507942 Min: 5210357 Max: 5719513 Err:     0 (0.00%) Active: 162 Started: 350 Finished: 188
+summary =    189 in 01:35:20 =    0.0/s Avg: 2992095 Min: 495758 Max: 5719513 Err:     0 (0.00%)
+summary +      1 in 00:00:30 =    0.0/s Avg: 5750078 Min: 5750078 Max: 5750078 Err:     0 (0.00%) Active: 161 Started: 350 Finished: 189
+summary =    190 in 01:35:51 =    0.0/s Avg: 3006610 Min: 495758 Max: 5750078 Err:     0 (0.00%)
+summary +     25 in 00:09:57 =    0.0/s Avg: 6066298 Min: 5761423 Max: 6347094 Err:     0 (0.00%) Active: 136 Started: 350 Finished: 214
+summary =    215 in 01:45:48 =    0.0/s Avg: 3362388 Min: 495758 Max: 6347094 Err:     0 (0.00%)
+summary +     10 in 00:07:33 =    0.0/s Avg: 6545551 Min: 6349032 Max: 6800425 Err:     0 (0.00%) Active: 126 Started: 350 Finished: 224
+summary =    225 in 01:53:21 =    0.0/s Avg: 3503862 Min: 495758 Max: 6800425 Err:     0 (0.00%)
+summary +      3 in 00:00:27 =    0.1/s Avg: 6817792 Min: 6812643 Max: 6826838 Err:     0 (0.00%) Active: 123 Started: 350 Finished: 227
+summary =    228 in 01:53:47 =    0.0/s Avg: 3547466 Min: 495758 Max: 6826838 Err:     0 (0.00%)
+summary +      5 in 00:01:30 =    0.1/s Avg: 6896141 Min: 6846151 Max: 6917020 Err:     0 (0.00%) Active: 118 Started: 350 Finished: 232
+summary =    233 in 01:55:17 =    0.0/s Avg: 3619326 Min: 495758 Max: 6917020 Err:     0 (0.00%)
+summary +      7 in 00:00:32 =    0.2/s Avg: 6933967 Min: 6924479 Max: 6948594 Err:     0 (0.00%) Active: 111 Started: 350 Finished: 239
+summary =    240 in 01:55:49 =    0.0/s Avg: 3716003 Min: 495758 Max: 6948594 Err:     0 (0.00%)
+summary +      1 in 00:04:32 =    0.0/s Avg: 7220201 Min: 7220201 Max: 7220201 Err:     0 (0.00%) Active: 110 Started: 350 Finished: 240
+summary =    241 in 02:00:21 =    0.0/s Avg: 3730543 Min: 495758 Max: 7220201 Err:     0 (0.00%)
+summary +      7 in 00:02:59 =    0.0/s Avg: 7350758 Min: 7234902 Max: 7399407 Err:     0 (0.00%) Active: 103 Started: 350 Finished: 247
+summary =    248 in 02:03:20 =    0.0/s Avg: 3832727 Min: 495758 Max: 7399407 Err:     0 (0.00%)
+summary +     12 in 00:02:00 =    0.1/s Avg: 7490799 Min: 7412151 Max: 7518886 Err:     0 (0.00%) Active: 91 Started: 350 Finished: 259
+summary =    260 in 02:05:20 =    0.0/s Avg: 4001561 Min: 495758 Max: 7518886 Err:     0 (0.00%)
+summary +      1 in 00:04:29 =    0.0/s Avg: 7787808 Min: 7787808 Max: 7787808 Err:     0 (0.00%) Active: 90 Started: 350 Finished: 260
+summary =    261 in 02:09:49 =    0.0/s Avg: 4016068 Min: 495758 Max: 7787808 Err:     0 (0.00%)
+summary +      4 in 00:02:34 =    0.0/s Avg: 7893688 Min: 7813992 Max: 7941988 Err:     0 (0.00%) Active: 86 Started: 350 Finished: 264
+summary =    265 in 02:12:23 =    0.0/s Avg: 4074598 Min: 495758 Max: 7941988 Err:     0 (0.00%)
+summary +      3 in 00:00:28 =    0.1/s Avg: 7954204 Min: 7945687 Max: 7969860 Err:     0 (0.00%) Active: 83 Started: 350 Finished: 267
+summary =    268 in 02:12:50 =    0.0/s Avg: 4118026 Min: 495758 Max: 7969860 Err:     0 (0.00%)
+summary +      5 in 00:01:33 =    0.1/s Avg: 8032751 Min: 7975732 Max: 8062594 Err:     0 (0.00%) Active: 78 Started: 350 Finished: 272
+summary =    273 in 02:14:23 =    0.0/s Avg: 4189724 Min: 495758 Max: 8062594 Err:     0 (0.00%)
+summary +      9 in 00:05:29 =    0.0/s Avg: 8145588 Min: 8068474 Max: 8391105 Err:     0 (0.00%) Active: 69 Started: 350 Finished: 281
+summary =    282 in 02:19:52 =    0.0/s Avg: 4315975 Min: 495758 Max: 8391105 Err:     0 (0.00%)
+summary +      3 in 00:01:56 =    0.0/s Avg: 8484398 Min: 8456512 Max: 8507877 Err:     0 (0.00%) Active: 66 Started: 350 Finished: 284
+summary =    285 in 02:21:48 =    0.0/s Avg: 4359854 Min: 495758 Max: 8507877 Err:     0 (0.00%)
+summary +      8 in 00:02:02 =    0.1/s Avg: 8567062 Min: 8507488 Max: 8629060 Err:     0 (0.00%) Active: 58 Started: 350 Finished: 292
+summary =    293 in 02:23:50 =    0.0/s Avg: 4474726 Min: 495758 Max: 8629060 Err:     0 (0.00%)
+summary +      5 in 00:00:28 =    0.2/s Avg: 8644431 Min: 8636991 Max: 8657218 Err:     0 (0.00%) Active: 53 Started: 350 Finished: 297
+summary =    298 in 02:24:17 =    0.0/s Avg: 4544688 Min: 495758 Max: 8657218 Err:     0 (0.00%)
+summary +      4 in 00:05:04 =    0.0/s Avg: 8801391 Min: 8662526 Max: 8960809 Err:     0 (0.00%) Active: 49 Started: 350 Finished: 301
+summary =    302 in 02:29:21 =    0.0/s Avg: 4601068 Min: 495758 Max: 8960809 Err:     0 (0.00%)
+summary +      5 in 00:01:58 =    0.0/s Avg: 9062272 Min: 9033031 Max: 9078319 Err:     0 (0.00%) Active: 44 Started: 350 Finished: 306
+summary =    307 in 02:31:19 =    0.0/s Avg: 4673726 Min: 495758 Max: 9078319 Err:     0 (0.00%)
+summary +      7 in 00:02:03 =    0.1/s Avg: 9158655 Min: 9102723 Max: 9201563 Err:     0 (0.00%) Active: 37 Started: 350 Finished: 313
+summary =    314 in 02:33:22 =    0.0/s Avg: 4773708 Min: 495758 Max: 9201563 Err:     0 (0.00%)
+summary +      4 in 00:00:30 =    0.1/s Avg: 9217559 Min: 9212057 Max: 9231556 Err:     0 (0.00%) Active: 33 Started: 350 Finished: 317
+summary =    318 in 02:33:53 =    0.0/s Avg: 4829606 Min: 495758 Max: 9231556 Err:     0 (0.00%)
+summary +      4 in 00:05:00 =    0.0/s Avg: 9372631 Min: 9233659 Max: 9532353 Err:     0 (0.00%) Active: 29 Started: 350 Finished: 321
+summary =    322 in 02:38:53 =    0.0/s Avg: 4886041 Min: 495758 Max: 9532353 Err:     0 (0.00%)
+summary +      9 in 00:03:28 =    0.0/s Avg: 9662168 Min: 9597409 Max: 9739701 Err:     0 (0.00%) Active: 20 Started: 350 Finished: 330
+summary =    331 in 02:42:21 =    0.0/s Avg: 5015905 Min: 495758 Max: 9739701 Err:     0 (0.00%)
+summary +     14 in 00:03:58 =    0.1/s Avg: 9840407 Min: 9750195 Max: 9977766 Err:     0 (0.00%) Active: 6 Started: 350 Finished: 344
+summary =    345 in 02:46:18 =    0.0/s Avg: 5211682 Min: 495758 Max: 9977766 Err:     0 (0.00%)
+summary +      5 in 00:00:03 =    1.7/s Avg: 9979664 Min: 9978069 Max: 9981232 Err:     0 (0.00%) Active: 0 Started: 350 Finished: 350
+summary =    350 in 02:46:21 =    0.0/s Avg: 5279796 Min: 495758 Max: 9981232 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 16:06:04 UTC (1796141164324)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T13:19:42+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_350t_20261201_131942/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_*/results.jtl
+B24_cap20_350t_20261201_131942: perf-bench-jmeter=350, perf-bench-trino=350
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_350t_20261201_131942
+wall_s                  9203.0    9953.4    9971.1
+cpu_s                   1235.4    1261.3    1266.0
+merged 350 queries from 17 snapshots -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_cap20_350t_20261201_131942/trino_stats.csv: {'FAILED': 350}
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B24_cap20_350t_20261201_131942 | 350 | 350 | 350 | 0 (0%) | 9,981 | 5,204 / 9,212 / 9,981 | - | 0.0 | 8,400 | 0.84 |

@@ -1,0 +1,46 @@
+active workers: 1
+
+=== [1/1] 100 threads, ramp 1s, session='' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_100t_20261201_083019 (since 2026-12-01T08:30:19+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 08:30:20 UTC (1796113820153)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:08:11 =    0.0/s Avg: 490350 Min: 490350 Max: 490350 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+summary +      3 in 00:01:30 =    0.0/s Avg: 555067 Min: 510828 Max: 580058 Err:     0 (0.00%) Active: 97 Started: 100 Finished: 3
+summary =      4 in 00:09:40 =    0.0/s Avg: 538887 Min: 490350 Max: 580058 Err:     0 (0.00%)
+summary +     21 in 00:09:33 =    0.0/s Avg: 705715 Min: 580088 Max: 1152217 Err:     0 (0.00%) Active: 76 Started: 100 Finished: 24
+summary =     25 in 00:19:13 =    0.0/s Avg: 679023 Min: 490350 Max: 1152217 Err:     0 (0.00%)
+summary +     21 in 00:09:29 =    0.0/s Avg: 1307032 Min: 1156633 Max: 1721543 Err:     0 (0.00%) Active: 55 Started: 100 Finished: 45
+summary =     46 in 00:28:42 =    0.0/s Avg: 965723 Min: 490350 Max: 1721543 Err:     0 (0.00%)
+summary +      9 in 00:00:32 =    0.3/s Avg: 1739093 Min: 1723575 Max: 1753371 Err:     0 (0.00%) Active: 46 Started: 100 Finished: 54
+summary =     55 in 00:29:14 =    0.0/s Avg: 1092274 Min: 490350 Max: 1753371 Err:     0 (0.00%)
+summary +      5 in 00:00:29 =    0.2/s Avg: 1764314 Min: 1753330 Max: 1783041 Err:     0 (0.00%) Active: 41 Started: 100 Finished: 59
+summary =     60 in 00:29:43 =    0.0/s Avg: 1148277 Min: 490350 Max: 1783041 Err:     0 (0.00%)
+summary +      6 in 00:08:30 =    0.0/s Avg: 2226913 Min: 2137423 Max: 2291809 Err:     0 (0.00%) Active: 35 Started: 100 Finished: 65
+summary =     66 in 00:38:13 =    0.0/s Avg: 1246335 Min: 490350 Max: 2291809 Err:     0 (0.00%)
+summary +      5 in 00:00:30 =    0.2/s Avg: 2304787 Min: 2292070 Max: 2322067 Err:     0 (0.00%) Active: 30 Started: 100 Finished: 70
+summary =     71 in 00:38:43 =    0.0/s Avg: 1320874 Min: 490350 Max: 2322067 Err:     0 (0.00%)
+summary +     14 in 00:08:31 =    0.0/s Avg: 2491800 Min: 2327233 Max: 2833404 Err:     0 (0.00%) Active: 16 Started: 100 Finished: 84
+summary =     85 in 00:47:14 =    0.0/s Avg: 1513732 Min: 490350 Max: 2833404 Err:     0 (0.00%)
+summary +      6 in 00:00:27 =    0.2/s Avg: 2845099 Min: 2834285 Max: 2860796 Err:     0 (0.00%) Active: 10 Started: 100 Finished: 90
+summary =     91 in 00:47:41 =    0.0/s Avg: 1601515 Min: 490350 Max: 2860796 Err:     0 (0.00%)
+summary +      9 in 00:00:01 =    7.1/s Avg: 2861638 Min: 2860953 Max: 2862084 Err:     0 (0.00%) Active: 0 Started: 100 Finished: 100
+summary =    100 in 00:47:42 =    0.0/s Avg: 1714926 Min: 490350 Max: 2862084 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 09:18:02 UTC (1796116682625)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T08:30:19+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_100t_20261201_083019/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_*/results.jtl
+tools/run_scenario.sh: line 39: 88841 Terminated              $py "$root/tools/sample_concurrency.py" --host "$host" --insecure --interval "$sample" -o "$tmp/concurrency.csv" 2> "$tmp/concurrency.log"
+B24_base_100t_20261201_083019: perf-bench-jmeter=100, perf-bench-trino=100
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_100t_20261201_083019
+wall_s                  2273.5    2856.6    2857.4
+cpu_s                   1236.6    1265.9    1272.6
+merged 100 queries from 5 snapshots -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_base_100t_20261201_083019/trino_stats.csv: {'FAILED': 100}
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B24_base_100t_20261201_083019 | 100 | 100 | 100 | 0 (0%) | 2,862 | 1,738 / 2,849 / 2,862 | - | 0.0 | 2,400 | 0.84 |

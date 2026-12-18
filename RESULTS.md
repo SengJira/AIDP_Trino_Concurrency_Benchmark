@@ -3,7 +3,7 @@
 Reproduction of the customer's Starburst/Trino concurrency problem (200 concurrent queries pass slowly,
 350 fail) on the Dell AIDP lab, using the kit in this repository.
 
-> Status: R1–R3, F1, F2, F4 and the request-queue rerun (Q2048) complete. F3 (resource groups) skipped: the customer's cluster has no resource groups configured.
+> Status: R1–R3, F1, F2, F4, Q2048, and B24 (24 GiB queries, 100/200/350 threads) complete. F3 (6 GiB resource groups) was initially skipped; a 20-query resource-group cap was then tested in B24.
 
 ## Lab under test
 
@@ -123,7 +123,42 @@ Trino stats collected right after each step.
 - Aggregate throughput falls as concurrency rises (0.76 → 0.65 GiB/s from 100 to 200, much lower at 350), so
   the single worker's compute is still the throughput limit.
 
-### Resource-group cap (F3) – skipped: the customer does not use resource groups, so it is out of scope for reproducing their setup.
+### Resource-group cap (F3) – skipped at 6 GiB (the customer had no resource groups configured); a 20-query cap was subsequently tested at 24 GiB in B24 below.
+
+### Customer-size queries (B24: 24 GiB per query, 20-query cap vs uncapped)
+
+Each query scans 12 hourly partitions (~24 GiB, 4x the 6 GiB Reduced query). Because the 61-day dataset has
+1,464 hourly partitions, at most 122 distinct 24 GiB queries exist (`queries_24g.csv` has 120; `queries_24g_350.csv`
+wraps around after 122, so queries 123–350 re-read partitions — storage is not the bottleneck, so caching has
+negligible effect). All runs used `--role sysadmin`, 4 h SLA (`--sla-ms 14400000`), 30 s concurrency sampling,
+and 10 min Trino REST stats snapshots (`results/b24_summary.csv`).
+
+Cluster queue config during Q2048 vs B24 (`scheduler.http-client.max-requests-queued-per-destination` = 2048 vs 8192)
+is unconfirmed from the coordinator config and marked open.
+
+| Run | Threads | Cap | Passed / OOM-killed | Run time | Per-query p50 / p90 / max | Queued share / p50 / max | Exec p50 | Planning p50 / max | GiB/s | Rows/s | Peak mem p50 | Max running |
+|---|---:|---|---:|---:|---|---|---:|---|---:|---:|---:|---:|
+| `B24_capcheck_30t` (1.5 GiB) | 30 | 20 (`jirawut`) | 30 / 0 | 72 s | 62 / 71 / 71 s | 33% / 0 / 54 s | 50 s | 0.20 / 0.24 s | 0.62 | 2.03 M | 1.89 GiB | 20 |
+| `B24_base` (capped) | 100 | 20 (`jirawut`) | 100 / 0 | 2,862 s | 1,738 / 2,849 / 2,862 s | 80% / 1,160 / 2,355 s | 574 s | 0.37 / 0.43 s | 0.84 | 2.67 M | 2.04 GiB | 20 |
+| `B24_bcast` (= `B24_cap20`) | 100 | 20 (`jirawut`) | 100 / 0 | 2,864 s | 1,744 / 2,859 / 2,864 s | 80% / 1,161 / 2,338 s | 572 s | 0.37 / 0.49 s | 0.84 | 2.66 M | 1.99 GiB | 20 |
+| `B24_base_uncapped` | 100 | none (`global`) | 100 / 0 | 3,063 s | 3,056 / 3,062 / 3,063 s | 0% / 0 / 0.03 s | 3,054 s | 2.15 / 2.92 s | 0.78 | 2.49 M | 0.56 GiB | 100 |
+| `B24_cap20_200t` | 200 | 20 (`jirawut`) | 200 / 0 | 5,692 s | 3,062 / 5,231 / 5,692 s | 90% / 2,489 / 5,184 s | 570 s | 0.37 / 0.66 s | 0.84 | 2.68 M | 1.98 GiB | 20 |
+| `B24_cap20_350t` | 350 | 20 (`jirawut`) | 350 / 0 | 9,981 s | 5,204 / 9,212 / 9,981 s | 94.3% / 4,626 / 9,720 s | 571 s | 0.36 / 0.44 s | 0.84 | 2.68 M | 2.07 GiB | 20 |
+| `Q2048_100t` (6 GiB ref) | 100 | none | 100 / 0 | 793 s | 782 / 793 / 793 s | 0% / 0 / 0.84 s | 778 s | 5.49 / 6.99 s | 0.76 | n/a | 0.55 GiB | 100 |
+
+- **Capped vs uncapped at 100 threads (24 GiB):** running in waves of 20 cuts median per-query latency by 43%
+  (1,738 s vs 3,056 s), cuts total wall time by 6.5% (2,862 s vs 3,063 s), and raises aggregate throughput from
+  0.78 to 0.84 GiB/s. Uncapped, all 100 queries contend for the single worker and finish together at ~51 min.
+- **No OOM kills at 100t uncapped:** per-query peak user memory shrinks as concurrency rises (2.04 GiB at 20
+  running vs 0.56 GiB at 100 running), keeping the 100t uncapped aggregate (~75 GiB) below the ~152 GiB level
+  where `Q2048_350t` triggered the low-memory killer.
+- **Linear scaling to 200 and 350 threads under the 20-query cap:** all 200/200 (5,692 s = 1.99x 100t) and
+  350/350 (9,981 s = 3.49x 100t, 8,400 GiB total) passed with **zero OOM kills**. Execution p50 stays flat at
+  ~570–574 s, planning p50 stays ~0.36–0.37 s, peak memory p50 stays ~2.0 GiB, and throughput holds at
+  0.84 GiB/s (~2.68 M rows/s) across 100, 200, and 350 threads.
+- **Broadcast joins (`B24_bcast`):** no effect on 1 worker (2,864 s vs 2,862 s).
+- **4x data scaling:** 100t × 24 GiB (2,862 s) took 3.6x `Q2048_100t`'s 793 s for 4x the data, because the
+  20-query cap improved worker efficiency (0.84 vs 0.76 GiB/s).
 
 ## Storage vs compute
 

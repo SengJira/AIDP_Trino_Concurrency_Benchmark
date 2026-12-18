@@ -25,7 +25,8 @@ TRINO_MAP = {"properties": {
     "error_type": {"type": "keyword"}, "error_code": {"type": "keyword"},
     "wall_s": {"type": "float"}, "exec_s": {"type": "float"}, "queued_s": {"type": "float"},
     "analysis_s": {"type": "float"}, "planning_s": {"type": "float"}, "cpu_s": {"type": "float"},
-    "physical_input_gib": {"type": "float"}, "peak_user_mem_gib": {"type": "float"}}}
+    "physical_input_gib": {"type": "float"}, "peak_user_mem_gib": {"type": "float"},
+    "physical_input_rows": {"type": "long"}}}
 FLOATS = ["wall_s", "exec_s", "queued_s", "analysis_s", "planning_s", "cpu_s", "physical_input_gib", "peak_user_mem_gib"]
 
 
@@ -80,6 +81,7 @@ def docs_for_run(d, a):
                     doc[k] = iso(r.get(k))
                 for k in FLOATS:
                     doc[k] = float(r[k]) if r.get(k) else None
+                doc["physical_input_rows"] = int(float(r["physical_input_rows"])) if r.get("physical_input_rows") else None
                 doc["@timestamp"] = doc["created"]
                 yield "perf-bench-trino", r["query_id"], doc
 
@@ -105,6 +107,8 @@ def main():
             r = s.put(f"{a.es}/{idx}", data=json.dumps({"mappings": mp}))
             r.raise_for_status()
             print(f"created {idx}")
+        else:
+            s.put(f"{a.es}/{idx}/_mapping", data=json.dumps(mp)).raise_for_status()
     for d in map(Path, a.runs):
         lines, n = [], {}
         for idx, _id, doc in docs_for_run(d, a):

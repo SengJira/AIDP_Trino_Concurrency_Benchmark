@@ -96,11 +96,24 @@ def objects():
              agg(1, "max", "metric", field="planning_s"), "planning s"),
         line("pb-trino-queued", "Trino queued time by query start (max per bucket, s)", "trino",
              agg(1, "max", "metric", field="queued_s"), "queued s"),
+        table("pb-trino-b24", "B24 customer-size queries (24 GiB): queue vs execution", "trino", [
+            agg(1, "count", "metric"),
+            agg(2, "percentiles", "metric", field="queued_s", percents=[50]),
+            agg(3, "max", "metric", field="queued_s"),
+            agg(4, "percentiles", "metric", field="exec_s", percents=[50]),
+            agg(5, "percentiles", "metric", field="planning_s", percents=[50]),
+            agg(6, "max", "metric", field="planning_s"),
+            agg(7, "sum", "metric", field="physical_input_rows"),
+            agg(8, "percentiles", "metric", field="peak_user_mem_gib", percents=[50]),
+            run_rows,
+            agg(11, "terms", "bucket", field="error_code", size=10, order="desc", orderBy="1",
+                missingBucket=True, missingBucketLabel="none")],
+            query="run:B24*"),
     ]
     layout = [(0, 0, 48, 14), (0, 14, 48, 16), (0, 30, 24, 14), (24, 30, 24, 14),
-              (0, 44, 24, 14), (24, 44, 24, 14), (0, 58, 48, 12)]
+              (0, 44, 24, 14), (24, 44, 24, 14), (0, 58, 48, 12), (0, 70, 48, 14)]
     order = ["pb-jmeter-by-run", "pb-trino-by-run", "pb-jmeter-elapsed", "pb-trino-planning",
-             "pb-jmeter-threads", "pb-trino-queued", "pb-jmeter-errors"]
+             "pb-jmeter-threads", "pb-trino-queued", "pb-jmeter-errors", "pb-trino-b24"]
     panels, refs = [], []
     for n, (vid, (x, y, w, h)) in enumerate(zip(order, layout), 1):
         panels.append({"type": "visualization", "panelIndex": str(n), "embeddableConfig": {},

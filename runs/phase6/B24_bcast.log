@@ -1,0 +1,41 @@
+active workers: 1
+
+=== [1/1] 100 threads, ramp 1s, session='join_distribution_type:BROADCAST;iterative_optimizer_timeout:10m' -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_bcast_100t_20261201_092842 (since 2026-12-01T09:28:42+00:00)
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /home/betalab/jirawut/AIDP_Perf_test/jmeter/trino_benchmark.jmx
+Starting standalone test @ 2026 Dec 1 09:28:43 UTC (1796117323465)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:08:22 =    0.0/s Avg: 501653 Min: 501653 Max: 501653 Err:     0 (0.00%) Active: 100 Started: 100 Finished: 0
+summary +     14 in 00:01:27 =    0.2/s Avg: 576067 Min: 510096 Max: 588670 Err:     0 (0.00%) Active: 86 Started: 100 Finished: 14
+summary =     15 in 00:09:49 =    0.0/s Avg: 571106 Min: 501653 Max: 588670 Err:     0 (0.00%)
+summary +      8 in 00:09:01 =    0.0/s Avg: 777316 Min: 589169 Max: 1129549 Err:     0 (0.00%) Active: 78 Started: 100 Finished: 22
+summary =     23 in 00:18:50 =    0.0/s Avg: 642831 Min: 501653 Max: 1129549 Err:     0 (0.00%)
+summary +      4 in 00:00:29 =    0.1/s Avg: 1151253 Min: 1145421 Max: 1159021 Err:     0 (0.00%) Active: 74 Started: 100 Finished: 26
+summary =     27 in 00:19:19 =    0.0/s Avg: 718153 Min: 501653 Max: 1159021 Err:     0 (0.00%)
+summary +     13 in 00:00:29 =    0.4/s Avg: 1170498 Min: 1162956 Max: 1187395 Err:     0 (0.00%) Active: 61 Started: 100 Finished: 39
+summary =     40 in 00:19:48 =    0.0/s Avg: 865165 Min: 501653 Max: 1187395 Err:     0 (0.00%)
+summary +     22 in 00:16:31 =    0.0/s Avg: 1767839 Min: 1598301 Max: 2178545 Err:     0 (0.00%) Active: 39 Started: 100 Finished: 61
+summary =     62 in 00:36:19 =    0.0/s Avg: 1185468 Min: 501653 Max: 2178545 Err:     0 (0.00%)
+summary +     11 in 00:02:29 =    0.1/s Avg: 2295983 Min: 2248848 Max: 2327935 Err:     0 (0.00%) Active: 28 Started: 100 Finished: 72
+summary =     73 in 00:38:48 =    0.0/s Avg: 1352806 Min: 501653 Max: 2327935 Err:     0 (0.00%)
+summary +     10 in 00:07:59 =    0.0/s Avg: 2461830 Min: 2327817 Max: 2807215 Err:     0 (0.00%) Active: 18 Started: 100 Finished: 82
+summary =     83 in 00:46:48 =    0.0/s Avg: 1486424 Min: 501653 Max: 2807215 Err:     0 (0.00%)
+summary +     17 in 00:00:57 =    0.3/s Avg: 2853075 Min: 2823677 Max: 2864200 Err:     0 (0.00%) Active: 0 Started: 100 Finished: 100
+summary =    100 in 00:47:44 =    0.0/s Avg: 1718754 Min: 501653 Max: 2864200 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 1 10:16:27 UTC (1796120187881)
+... end of run
+Collect Trino stats now: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/collect_trino_stats.py --host <coordinator> --user jirawut --ask-password --since 2026-12-01T09:28:42+00:00 -o /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_bcast_100t_20261201_092842/trino_stats.csv --details
+
+Compare runs: python3 /home/betalab/jirawut/AIDP_Perf_test/jmeter/../tools/analyze_jtl.py /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_bcast_*/results.jtl
+B24_bcast_100t_20261201_092842: perf-bench-jmeter=100, perf-bench-trino=100
+== /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_bcast_100t_20261201_092842
+wall_s                  2268.7    2857.7    2858.9
+cpu_s                   1236.0    1265.4    1292.4
+merged 100 queries from 5 snapshots -> /home/betalab/jirawut/AIDP_Perf_test/jmeter/results/B24_bcast_100t_20261201_092842/trino_stats.csv: {'FAILED': 100}
+| Run | Peak threads | Queries | Passed | Failed | Run time (s) | Passed p50 / p90 / max (s) | Failed p50 (s) | Connect p50 (s) | GiB scanned (passed) | GiB/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| B24_bcast_100t_20261201_092842 | 100 | 100 | 100 | 0 (0%) | 2,864 | 1,744 / 2,859 / 2,864 | - | 0.0 | 2,400 | 0.84 |
